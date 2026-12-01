@@ -356,6 +356,52 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .origin-word.now { font-style: italic; }
 .origin-arrow { color: var(--accent); font-size: 1.3rem; }
 
+/* ── FOTOS Y UBICACIÓN ── */
+.about-photo {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin: 0 0 20px;
+}
+.about-photo img { width: 100%; display: block; max-height: 420px; object-fit: cover; }
+.about-photo figcaption { font-size: 13px; color: var(--muted); padding: 8px 12px; background: var(--card); }
+
+.link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(251,146,60,0.45);
+  background: linear-gradient(135deg, rgba(249,115,22,0.22), rgba(251,146,60,0.12));
+  color: var(--accent);
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.link-pill:active { opacity: 0.85; }
+
+#ubicacion, #faq-envios { scroll-margin-top: calc(var(--top) + 12px); }
+
+.loc-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 18px;
+}
+.loc-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+.loc-card p { font-size: 14.5px; color: var(--soft); line-height: 1.6; margin-bottom: 12px; }
+.loc-card .soc-btn { margin-bottom: 14px; }
+.loc-img { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); margin-top: 12px; }
+.loc-img img { width: 100%; display: block; }
+.loc-img figcaption { font-size: 13px; color: var(--muted); padding: 7px 12px; background: var(--panel); }
+
+.faq-shot { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); margin-top: 12px; }
+.faq-shot img { width: 100%; display: block; }
+.faq-shot figcaption { font-size: 13px; color: var(--muted); padding: 7px 12px; background: var(--panel); }
+
 /* ── CATÁLOGO ── */
 .catalog-photo {
   border-radius: 16px;
@@ -866,6 +912,7 @@ footer strong { color: var(--soft); }
     <div class="info-block">
       <h3>🚚 Envíos a todo el país</h3>
       <p>¿No sos de Córdoba Capital? Envíos a todo el país a través de Vía Cargo, a cargo del comprador.</p>
+      <p style="margin-top:8px">¿Pedís un Uber Envíos? <a href="#faq-envios" class="link-pill" data-open="faq-envios">📦 PASOS</a></p>
     </div>
   </section>
 
@@ -873,10 +920,15 @@ footer strong { color: var(--soft); }
   <section id="quienes-somos" class="view" aria-label="Quiénes somos">
     <img src="LOGO2.png" alt="Logo de Lumière" class="about-logo">
     <h2 class="view-title">Quiénes somos</h2>
+    <figure class="about-photo">
+      <img src="GABRIELA-RODRIGO.png" alt="Gabriela y Rodrigo, fundadores de Estudio Gráfico Lumière" loading="lazy" onerror="this.parentNode.style.display='none'">
+      <figcaption>Gabriela y Rodrigo</figcaption>
+    </figure>
     <div class="about-text">
       <p>Somos un equipo de estudiantes jujeños en Córdoba.</p>
       <p>Actualmente nos encontramos en zona norte, en barrio San Martín</p>
-      <p>Nuestra dirección es Bibliotecarios Argentinos 228 Depto. Planta Alta A1. Colocá en el GPS <strong>Bibliotecarios Argentinos 225</strong> o la esquina <strong>Famatina 270</strong> para no desorientarte.</p>
+      <p>Nuestra dirección es Bibliotecarios Argentinos 228 Depto. Planta Alta A1. Colocá en el GPS <strong>Bibliotecarios Argentinos 225</strong> o la esquina <strong>Famatina 293</strong> para no desorientarte.</p>
+      <p><a href="#ubicacion" class="link-pill">📍 Mirar ubicación</a></p>
       <p>Lumière comenzó como <strong>Rodela</strong>, el nombre que sus creadores, Gabriela y Rodrigo, le dieron al proyecto.</p>
       <p>Hoy Lumière significa <strong>luz</strong>: cada pedido es un momento especial, dedicado al cliente.</p>
     </div>
@@ -923,7 +975,7 @@ footer strong { color: var(--soft); }
     <ol class="steps">
       <li>Para confirmar tu pedido y comenzar con el diseño, solicitamos el <strong>50% de seña y el 50% restante se abona contra entrega</strong>.</li>
       <li>¡Así <strong>reservamos</strong> tu lugar en nuestra agenda y comenzamos a preparar tu pedido!</li>
-      <li><strong>Para retirar puedes acercarte o solicitar Uber auto</strong> para marcos selfie o carteles grandes. El <strong>Uber moto</strong> es solo para productos pequeños (remeras, tutú, bandas, otros).</li>
+      <li><strong>Para retirar puedes acercarte o solicitar Uber auto</strong> para marcos selfie o carteles grandes. El <strong>Uber moto</strong> es solo para productos pequeños (remeras, tutú, bandas, otros). <a href="#faq-envios" class="link-pill" data-open="faq-envios">📦 PASOS</a></li>
       <li><strong>Bibliotecarios Argentinos 228 Depto. Planta Alta A1.</strong> Colocá en el GPS esquina <strong>Famatina 293</strong> para no desorientarte.</li>
 
     </ol>
@@ -960,10 +1012,14 @@ footer strong { color: var(--soft); }
         </div>
       </details>
 
-      <details class="faq-item">
+      <details class="faq-item" id="faq-envios">
         <summary>¿Hacen envíos?</summary>
         <div class="faq-a">
           <p>Podés gestionar un Uber envios 📦 y enviarnos el recorrido o indicarnos cuando estés cerca.</p>
+          <figure class="faq-shot">
+            <img src="UBER-ENVIOS.png" alt="Captura de pantalla de la app de Uber mostrando cómo seleccionar la opción Uber Envíos" loading="lazy" onerror="this.parentNode.style.display='none'">
+            <figcaption>Así se selecciona Uber Envíos en la app</figcaption>
+          </figure>
           <p>Si no sos de Córdoba Capital, hacemos envíos a todo el país a través de Vía Cargo, a cargo del comprador.</p>
         </div>
       </details>
@@ -1034,6 +1090,24 @@ footer strong { color: var(--soft); }
   <!-- ═════════ CONTACTO ═════════ -->
   <section id="contacto" class="view" aria-label="Contacto">
     <h2 class="view-title">Contacto</h2>
+
+    <div class="loc-card" id="ubicacion">
+      <h3>📍 Cómo llegar</h3>
+      <p>Bibliotecarios Argentinos 228 Depto. Planta Alta A1 · Barrio San Martín · Córdoba Capital. Colocá en el GPS <strong>Bibliotecarios Argentinos 225</strong> o la esquina <strong>Famatina 293</strong> para no desorientarte.</p>
+      <a href="https://www.google.com/maps/search/?api=1&query=Bibliotecarios+Argentinos+225+C%C3%B3rdoba+Argentina" target="_blank" rel="noopener" class="soc-btn soc-drive">
+        <div class="ico">🧭</div>
+        <div class="lbl">Abrir en el GPS<small>Google Maps · Bibliotecarios Argentinos 225</small></div>
+        <span class="arrow">›</span>
+      </a>
+      <figure class="loc-img">
+        <img src="CASA.png" alt="Frente de la casa de Estudio Gráfico Lumière" loading="lazy" onerror="this.parentNode.style.display='none'">
+        <figcaption>Así es la casa: Planta Alta A1</figcaption>
+      </figure>
+      <figure class="loc-img">
+        <img src="MAPA.png" alt="Mapa con la ubicación de Estudio Gráfico Lumière en barrio San Martín" loading="lazy" onerror="this.parentNode.style.display='none'">
+        <figcaption>Mapa de la zona</figcaption>
+      </figure>
+    </div>
 
     <div class="contact-list">
       <div class="contact-detail"><span class="ico">📍</span><span>Bibliotecarios Argentinos 228 Depto. Planta Alta A1 (Para GPS colocar Bibliotecarios Argentinos 225 o esquina Famatina 293) · Barrio San Martín · Córdoba Capital, Argentina.</span></div>
@@ -1130,6 +1204,17 @@ document.querySelectorAll('.nav a, .brand').forEach(function (a) {
   });
 });
 
+/* ── ENLACES "PASOS": abren la pregunta de envíos y bajan hasta ella ── */
+function openFaq(id) {
+  var d = document.getElementById(id);
+  if (!d) return;
+  d.open = true;
+  d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+document.querySelectorAll('[data-open]').forEach(function (a) {
+  a.addEventListener('click', function (e) { e.preventDefault(); openFaq(a.dataset.open); });
+});
+
 /* ── PANELES LATERALES (se pueden ocultar) ── */
 function setPanel(p, open) {
   // un panel por vez: al abrir uno se cierra el otro
@@ -1180,12 +1265,10 @@ var REVIEWS_CONFIG = {
 };
 
 var STORE_KEY = 'lumiere_resenas';
-var userReviews = [];   // solo se usa si el formulario aún no está configurado
-var realReviews = [];   // reseñas aprobadas que vienen de la hoja de Google
+var userReviews = [];   // reseñas que escribió esta persona en este dispositivo (se ven al instante)
+var realReviews = [];   // reseñas de clientes que vienen de la hoja de Google (se publican sin aprobación)
 var formReady = REVIEWS_CONFIG.formUrl.indexOf('/formResponse') > -1 && !!REVIEWS_CONFIG.entryText && !!REVIEWS_CONFIG.entryRating;
-if (!formReady) {
-  try { userReviews = JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch (e) { userReviews = []; }
-}
+try { userReviews = JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch (e) { userReviews = []; }
 
 function parseCSV(t) {
   var rows = [], row = [], f = '', q = false, i, c;
@@ -1219,12 +1302,11 @@ function loadApprovedReviews() {
         for (var i = 0; i < h.length; i++) if (h[i].indexOf(prefix) === 0) return i;
         return fallback;
       }
-      var cT = col('rese', 1), cS = col('puntaje', 2), cA = col('aprobad', 3);
+      var cT = col('rese', 1), cS = col('puntaje', 2);
       var out = [];
       rows.slice(1).forEach(function (r) {
-        var ok = /^(si|sí|s|x|ok|1|true)$/i.test((r[cA] || '').trim());
         var t = (r[cT] || '').trim();
-        if (!ok || !t) return;
+        if (!t) return;
         var s = parseInt(r[cS], 10);
         out.push({ s: (s >= 1 && s <= 5) ? s : 5, t: t.slice(0, 240) });
       });
@@ -1239,7 +1321,10 @@ function starsText(n) { return '★'.repeat(n) + '☆'.repeat(5 - n); }
 function renderReviews() {
   var list = document.getElementById('reviewList');
   list.innerHTML = '';
-  userReviews.concat(realReviews.length ? realReviews : SEED_REVIEWS).forEach(function (r) {
+  // orden: las tuyas (si todavía no llegaron a la hoja), las de la hoja y, al final, las de ejemplo que se conservan
+  var sheetTexts = realReviews.map(function (r) { return r.t; });
+  var mine = userReviews.filter(function (r) { return sheetTexts.indexOf(r.t) === -1; });
+  mine.concat(realReviews, SEED_REVIEWS).forEach(function (r) {
     var d = document.createElement('div');
     d.className = 'review';
     var st = document.createElement('div'); st.className = 'stars'; st.textContent = starsText(r.s);
@@ -1288,8 +1373,12 @@ document.getElementById('reviewForm').addEventListener('submit', function (e) {
     fetch(REVIEWS_CONFIG.formUrl, { method: 'POST', mode: 'no-cors', body: body })
       .then(function () {
         lastSent = Date.now();
+        userReviews.unshift({ s: rating, t: text.slice(0, 240) });
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(userReviews.slice(0, 20))); } catch (err) {}
         ta.value = '';
-        note.textContent = '¡Gracias! Vamos a publicar tu reseña después de revisarla.';
+        note.textContent = '¡Gracias por tu reseña!';
+        renderReviews();
+        document.getElementById('reviewList').scrollTop = 0;
       })
       .catch(function () { note.textContent = 'No se pudo enviar. Revisá tu conexión e intentá de nuevo.'; });
     return;
@@ -1362,6 +1451,13 @@ document.querySelector('#panelResenas .side-handle').addEventListener('click', l
    img: número de la foto → busca PRODUCTO{n}.png (o .jpg). Si no hay foto, se muestra el ícono (ico).
    price: null = "Consultar".  extra: texto chico debajo del precio. */
 var CATALOG = [
+  { title: 'Combos', groups: [
+    { name: null, items: [
+      { img: null, ico: '🎁', name: 'Combo 1: marco selfie (70cm circular o 100cmx60cm) + remera + banda + 4 cartelitos de mano de regalo', desc: 'Todo lo que necesitás para tu evento en un solo pedido.', price: '$79.000' },
+      { img: null, ico: '🎁', name: 'Combo 2: marco selfie (70cm circular o 100cmx60cm) + tutú + banda personalizada + vincha + 4 cartelitos de mano de regalo', desc: 'El combo más completo para recibidas y egresados.', price: '$87.000' },
+      { img: null, ico: '🎁', name: 'Combo 3: tutú + vincha', desc: 'Ideal para sumar un look especial.', price: '$28.000' }
+    ]}
+  ]},
   { title: 'Cartelería', groups: [
     { name: null, items: [
       { img: 1, ico: '🪧', name: 'Cartel franja 100cmx40cm + 2 cartelitos de mano de regalo', desc: 'Personalizado. 100cm × 40 cm.', price: '$40.000' },
@@ -1384,7 +1480,7 @@ var CATALOG = [
       { img: 12, ico: '👕', name: 'Remera, 1 estampado XXL-XXXL', desc: 'Desde talle XXL.', price: '$28.000' },
       { img: 24, ico: '🎗️', name: 'Vinchas 10 unidades', desc: '4cm de ancho x 1,5 m. de largo', price: '$35.000' },
       { img: 13, ico: '🎗️', name: 'Banda, frases listas para estampar', desc: '7 cm de ancho × 2m. de largo.', price: '$7.000' },
-      { img: 14, ico: '🎗️', name: 'Banda personalizada', desc: '7 cm de ancho × 2m. de largo.', price: '$12.000' }
+      { img: 14, ico: '🎗️', name: 'Banda personalizada', desc: '7 cm de ancho × 2m. de largo.', price: '$12.000' },
       { img: 25, ico: '🎗️', name: 'Cinta para ramos personalizada 10 unidades', desc: '7cm/4cm de ancho × 1m. de largo.', price: '$3.500' }
     ]},
     { name: 'ADICIONALES', items: [
