@@ -189,8 +189,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .soc-btn .lbl small { display: block; font-size: 13px; font-weight: 400; opacity: 0.82; }
 .soc-btn .arrow { opacity: 0.4; font-size: 18px; }
 
-.soc-wa  { background: rgba(37,211,102,0.09); border-color: rgba(37,211,102,0.24); }
-.soc-wa .ico { background: rgba(37,211,102,0.16); }
 .soc-ig  { background: rgba(244,63,94,0.09); border-color: rgba(244,63,94,0.24); }
 .soc-ig .ico { background: rgba(244,63,94,0.16); }
 .soc-fb  { background: rgba(99,130,246,0.09); border-color: rgba(99,130,246,0.24); }
@@ -411,16 +409,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 .catalog-photo img { width: 100%; display: block; }
 
-.btn-wa-cta {
+.btn-ig-cta {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
   padding: 16px;
   border-radius: 14px;
-  border: 1px solid rgba(22,163,74,0.45);
-  background: linear-gradient(135deg, rgba(37,211,102,0.34), rgba(37,211,102,0.20));
-  color: #064e3b;
+  border: 1px solid rgba(244,63,94,0.40);
+  background: linear-gradient(135deg, rgba(244,63,94,0.22), rgba(244,63,94,0.12));
+  color: #881337;
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
@@ -759,21 +757,6 @@ body.panel-open .side:not(.open) {
   .prod-price.consult { max-width: none; }
 }
 
-/* ── WHATSAPP FLOTANTE ── */
-.float-wa {
-  position: fixed;
-  left: 14px;
-  bottom: calc(var(--nav) + var(--safe-b) + 14px);
-  z-index: 45;
-  width: 50px; height: 50px;
-  border-radius: 50%;
-  background: #25D366;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.35rem;
-  text-decoration: none;
-  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
-}
-
 /* ── FOOTER ── */
 footer {
   text-align: center;
@@ -804,7 +787,6 @@ footer strong { color: var(--soft); }
   .nav a { flex-direction: row; gap: 7px; padding: 8px 14px; border-radius: 10px; font-size: 14px; }
   .nav svg { width: 17px; height: 17px; }
   .nav a[aria-current="page"] { background: rgba(234,88,12,0.12); }
-  .float-wa { bottom: 20px; }
   .side { bottom: 0; }
 }
 
@@ -852,13 +834,11 @@ footer strong { color: var(--soft); }
   </nav>
 </header>
 
-<a href="https://wa.me/message/HWFF3ILZJZHCL1" target="_blank" rel="noopener" class="float-wa" aria-label="Escribinos por WhatsApp">💬</a>
-
 <main class="container">
 
   <!-- ═════════ INICIO ═════════ -->
   <section id="inicio" class="view" aria-label="Inicio">
-    <p class="hero-line">Somos Gabriela y Rodrigo, realizamos servicios de diseño gráfico, cartelería, remeras y productos personalizados para eventos. Te atendemos por Marketplace Facebook, Instagram y Whatsapp.</p>
+    <p class="hero-line">Somos Gabriela y Rodrigo, realizamos servicios de diseño gráfico, cartelería, remeras y productos personalizados para eventos. Te atendemos por Marketplace Facebook e Instagram.</p>
     <div class="stack">
       <a href="https://www.instagram.com/estudiograficolumiere?igsh=OWk0cGRwZG8wZ3Vk" target="_blank" rel="noopener" class="soc-btn soc-ig">
         <div class="ico">📸</div>
@@ -893,7 +873,7 @@ footer strong { color: var(--soft); }
 
     <div class="promo">
       <span aria-hidden="true">✨</span>
-      <span><strong>Envíos a todo el país a través de Vía Cargo.</strong> Consultá por WhatsApp o Instagram.</span>
+      <span><strong>Envíos a todo el país a través de Vía Cargo.</strong> Consultá por Instagram.</span>
     </div>
 
     <div class="showcase">
@@ -987,13 +967,13 @@ footer strong { color: var(--soft); }
       <p>Consultanos para introducir nuevas creaciones: si no encontrás lo que buscás, lo diseñamos para vos.</p>
     </div>
 
-    <a href="https://wa.me/message/HWFF3ILZJZHCL1" target="_blank" rel="noopener" class="btn-wa-cta">💬 Hacé tu consulta por WhatsApp</a>
+    <a href="https://www.instagram.com/estudiograficolumiere?igsh=OWk0cGRwZG8wZ3Vk" target="_blank" rel="noopener" class="btn-ig-cta">📸 Hacé tu consulta por Instagram</a>
   </section>
 
   <!-- ═════════ PREGUNTAS FRECUENTES ═════════ -->
   <section id="preguntas" class="view" aria-label="Preguntas frecuentes">
     <h2 class="view-title">Preguntas frecuentes</h2>
-    <p class="faq-intro">Tocá una pregunta para ver la respuesta. Si te queda alguna duda, escribinos por WhatsApp.</p>
+    <p class="faq-intro">Tocá una pregunta para ver la respuesta. Si te queda alguna duda, escribinos por Instagram.</p>
 
     <div class="faq">
 
@@ -1055,7 +1035,7 @@ footer strong { color: var(--soft); }
       <details class="faq-item">
         <summary>¿Cómo hago un pedido?</summary>
         <div class="faq-a">
-          <p>Podés escribirnos por <a href="https://wa.me/message/HWFF3ILZJZHCL1" target="_blank" rel="noopener">WhatsApp</a> o por <a href="https://www.instagram.com/estudiograficolumiere?igsh=OWk0cGRwZG8wZ3Vk" target="_blank" rel="noopener">Instagram</a> indicando qué producto necesitás, cantidad, fecha del evento y, si tenés, una idea o referencia del diseño.</p>
+          <p>Podés escribirnos por <a href="https://www.instagram.com/estudiograficolumiere?igsh=OWk0cGRwZG8wZ3Vk" target="_blank" rel="noopener">Instagram</a> indicando qué producto necesitás, cantidad, fecha del evento y, si tenés, una idea o referencia del diseño.</p>
         </div>
       </details>
 
@@ -1084,7 +1064,7 @@ footer strong { color: var(--soft); }
 
     </div>
 
-    <a href="https://wa.me/message/HWFF3ILZJZHCL1" target="_blank" rel="noopener" class="btn-wa-cta">💬 ¿Otra duda? Escribinos por WhatsApp</a>
+    <a href="https://www.instagram.com/estudiograficolumiere?igsh=OWk0cGRwZG8wZ3Vk" target="_blank" rel="noopener" class="btn-ig-cta">📸 ¿Otra duda? Escribinos por Instagram</a>
   </section>
 
   <!-- ═════════ CONTACTO ═════════ -->
@@ -1120,11 +1100,6 @@ footer strong { color: var(--soft); }
       <a href="https://www.instagram.com/estudiograficolumiere?igsh=OWk0cGRwZG8wZ3Vk" target="_blank" rel="noopener" class="soc-btn soc-ig">
         <div class="ico">📸</div>
         <div class="lbl">Instagram <small>@estudiograficolumiere</small></div>
-        <span class="arrow">›</span>
-      </a>
-      <a href="https://wa.me/message/HWFF3ILZJZHCL1" target="_blank" rel="noopener" class="soc-btn soc-wa">
-        <div class="ico">💬</div>
-        <div class="lbl">WhatsApp <small>Consultas y pedidos</small></div>
         <span class="arrow">›</span>
       </a>
       <a href="https://www.facebook.com/marketplace/profile/61582077473347/" target="_blank" rel="noopener" class="soc-btn soc-fb">
@@ -1245,7 +1220,7 @@ document.addEventListener('keydown', function (e) {
 var SEED_REVIEWS = [
   { s: 5, t: 'Llegaron a tiempo, están hermosos.' },
   { s: 5, t: 'Pedí las bandas y quedaron geniales.' },
-  { s: 5, t: 'Excelente atención por WhatsApp.' },
+  { s: 5, t: 'Excelente atención.' },
   { s: 5, t: 'Los carteles de mano fueron un éxito.' },
   { s: 5, t: 'Hicimos remeras para el grupo de egresados.' },
   { s: 5, t: 'Me olvidé de encargar a tiempo y con la entrega en el día me salvaron.' },
