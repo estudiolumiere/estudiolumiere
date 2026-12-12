@@ -317,7 +317,7 @@ footer strong{color:var(--white)}
         <h2>Demoras</h2>
         <ul>
           <li><strong>Cartelería a prueba de agua, bandas, tutú y vinchas:</strong> 72 hs.</li>
-          <li><strong>Cartel en el día (no resiste agua):</strong> adicional de $15.000 por la logística de acomodar el pedido.</li>
+          <li><strong>Cartel en el día (no resiste agua):</strong> adicional de $17.000 por la logística de acomodar el pedido.</li>
         </ul>
       </div>
       <div>
@@ -706,7 +706,7 @@ document.querySelector('#panelResenas .side-handle').addEventListener('click', l
 
 /* ── CATÁLOGO ──
    Para cambiar un precio o un texto, editá esta lista.
-   img: número de la foto → busca PRODUCTO{n}.png (o .jpg). Si no hay foto, se muestra el ícono.
+   img: número de la foto → busca PRODUCTO{n}.png o, desde la 60, {n}.png (también .jpg). Si no hay foto, se muestra el ícono.
    price: null = "Consultar". */
 var EN24 = ' Entrega en 24 hs: +$17.000 por la logística.';
 var MEDIDAS = 'Circular 70cm x 80cm o rectangular 100cm x 60cm.';
@@ -743,8 +743,8 @@ var CATALOG = [
       { img: 25, ico: '💐', name: 'Cinta para ramos personalizada, 10 unidades', desc: '7 cm o 4 cm de ancho x 1,5 m de largo.', price: '$35.000' }
     ]},
     { name: 'Para egresados, por cantidad', items: [
-      { img: null, ico: '🎓', name: 'Bandas, más de 20 unidades', desc: 'Precio por unidad.', price: '$4.000' },
-      { img: null, ico: '🎓', name: 'Bandas, a partir de 30 unidades', desc: 'Precio por unidad. Otros colores a elección.', price: '$3.500' }
+      { img: 62, ico: '🎓', name: 'Bandas, más de 20 unidades', desc: 'Precio por unidad.', price: '$4.000' },
+      { img: 63, ico: '🎓', name: 'Bandas, a partir de 30 unidades', desc: 'Precio por unidad. Otros colores a elección.', price: '$3.500' }
     ]}
   ]},
   { id: 'tutu', title: 'Tutú', ico: '🩰', groups: [
@@ -770,9 +770,9 @@ var CATALOG = [
   ]},
   { id: 'combos', title: 'Combos', ico: '🎁', groups: [
     { name: null, items: [
-      { img: null, ico: '🎁', name: 'Combo 1: marco selfie + remera + banda + 4 cartelitos de mano de regalo', desc: 'Marco de 70cm circular o 100cm x 60cm. Todo para tu evento en un pedido.', price: '$80.000' },
-      { img: null, ico: '🎁', name: 'Combo 2: marco selfie + tutú + banda personalizada + vincha + 4 cartelitos de regalo', desc: 'Marco de 70cm circular o 100cm x 60cm. Ideal para recibidas y egresados.', price: '$87.000' },
-      { img: null, ico: '🎁', name: 'Combo 3: tutú + vincha', desc: 'Para sumar un look especial.', price: '$28.000' }
+      { img: 64, ico: '🎁', name: 'Combo 1: marco selfie + remera + banda + 4 cartelitos de mano de regalo', desc: 'Marco de 70cm circular o 100cm x 60cm. Todo para tu evento en un pedido.', price: '$80.000' },
+      { img: 65, ico: '🎁', name: 'Combo 2: marco selfie + tutú + banda personalizada + vincha + 4 cartelitos de regalo', desc: 'Marco de 70cm circular o 100cm x 60cm. Ideal para recibidas y egresados.', price: '$87.000' },
+      { img: 66, ico: '🎁', name: 'Combo 3: tutú + vincha', desc: 'Para sumar un look especial.', price: '$28.000' }
     ]}
   ]}
 ];
@@ -782,17 +782,30 @@ var CATALOG = [
 var IMG_EXT = ['png', 'jpg', 'jpeg', 'PNG', 'JPG', 'JPEG'];
 var imgCache = {};   // cada foto se busca una sola vez, aunque aparezca en el catálogo y en el panel
 
+/* Nombres que se prueban para la foto n. Desde la 60 también vale el número solo (62.png).
+   Del 1 al 10 no, porque 1.png a 10.png son las fotos del carrusel. */
+function imgNames(n) {
+  var bases = ['PRODUCTO' + n];
+  if (n >= 60) bases.push(String(n));
+  bases.push('producto' + n, 'Producto' + n);
+  var out = [];
+  IMG_EXT.forEach(function (ext) {
+    bases.forEach(function (b) { out.push(b + '.' + ext); });
+  });
+  return out;
+}
+
 function resolveImg(n) {
   if (!imgCache[n]) {
     imgCache[n] = new Promise(function (resolve) {
-      var i = 0, probe = new Image();
+      var names = imgNames(n), i = 0, probe = new Image();
       probe.onload = function () { resolve(probe.src); };
       probe.onerror = function () {
         i++;
-        if (i < IMG_EXT.length) probe.src = 'PRODUCTO' + n + '.' + IMG_EXT[i];
+        if (i < names.length) probe.src = names[i];
         else resolve(null);
       };
-      probe.src = 'PRODUCTO' + n + '.' + IMG_EXT[0];
+      probe.src = names[0];
     });
   }
   return imgCache[n];
