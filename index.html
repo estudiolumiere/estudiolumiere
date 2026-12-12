@@ -3,978 +3,341 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#ffdab8">
+<meta name="theme-color" content="#000000">
 <meta name="p:domain_verify" content="a5b4509080052b2669ab2cfc33ff02cd"/>
 <title>Estudio Gráfico Lumière · Córdoba, Argentina - 3513933213</title>
-<meta name="description" content="Somos Gabriela y Rodrigo, realizamos servicios de diseño gráfico, cartelería, remeras y productos personalizados para eventos. Córdoba Capital, envíos a todo el país.">
+<meta name="description" content="Somos Gabriela y Rodrigo, realizamos servicios de diseño gráfico, cartelería, remeras y productos personalizados para eventos. Córdoba Capital, envíos a todo el país. WhatsApp 3513933213.">
+<link rel="icon" href="LOGO2.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-
-:root {
-  --bg: #ffe5cc;
-  --bar: #ffdab8;
-  --panel: #fff1e3;
-  --card: rgba(255,255,255,0.55);
-  --border: rgba(154,52,18,0.16);
-  --orange-deep: #ea580c;
-  --orange: #f97316;
-  --orange-light: #fb923c;
-  --accent: #9a3412;
-  --ink: #2e1506;
-  --muted: rgba(46,21,6,0.78);
-  --soft: rgba(46,21,6,0.92);
-  --top: 56px;
-  --nav: 64px;
-  --safe-b: env(safe-area-inset-bottom, 0px);
-}
-
-body {
-  font-family: 'DM Sans', sans-serif;
-  background: var(--bg);
-  color: var(--ink);
-  min-height: 100vh;
-  font-size: 16px;
-  line-height: 1.6;
-  padding-bottom: calc(var(--nav) + var(--safe-b));
-}
-
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(251,146,60,0.40) 0%, transparent 60%),
-    radial-gradient(ellipse 50% 40% at 90% 80%, rgba(253,186,116,0.45) 0%, transparent 60%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-a:focus-visible, button:focus-visible, summary:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.container {
-  max-width: 680px;
-  margin: 0 auto;
-  padding: 0 16px;
-  position: relative;
-  z-index: 1;
-}
-
-/* ── BARRA SUPERIOR + NAVEGACIÓN ── */
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 60;
-  height: var(--top);
-  background: var(--bar);
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  padding: 0 16px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  color: var(--ink);
-}
-
-.brand img {
-  width: 34px; height: 34px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1.5px solid rgba(253,186,116,0.55);
-}
-
-.brand span {
-  font-family: 'Playfair Display', serif;
-  font-weight: 700;
-  font-size: 1.05rem;
-  line-height: 1.1;
-}
-
-.nav {
-  position: fixed;
-  left: 0; right: 0; bottom: 0;
-  height: calc(var(--nav) + var(--safe-b));
-  padding-bottom: var(--safe-b);
-  background: var(--bar);
-  border-top: 1px solid var(--border);
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  z-index: 60;
-}
-
-.nav a {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  color: var(--muted);
-  text-decoration: none;
-  font-size: 11.5px;
-  font-weight: 500;
-  text-align: center;
-  line-height: 1.15;
-}
-
-.nav svg {
-  width: 22px; height: 22px;
-  fill: none; stroke: currentColor;
-  stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
-}
-
-.nav a[aria-current="page"] { color: var(--accent); }
-
-/* ── VISTAS ── */
-.view {
-  padding-top: 26px;
-  scroll-margin-top: calc(var(--top) + 6px);
-}
-.view + .view {
-  margin-top: 34px;
-  padding-top: 34px;
-  border-top: 1px solid var(--border);
-}
-
-.view-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.7rem;
-  line-height: 1.2;
-  margin-bottom: 14px;
-}
-
-.section-label {
-  font-size: 14.5px;
-  font-weight: 500;
-  color: var(--soft);
-  margin: 26px 0 10px;
-}
-
-/* ── BOTONES ── */
-.soc-btn {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 14px 16px;
-  border-radius: 14px;
-  text-decoration: none;
-  font-size: 15px;
-  font-weight: 500;
-  border: 1px solid transparent;
-  color: var(--ink);
-  transition: transform 0.18s, opacity 0.18s;
-}
-
-.soc-btn:active { transform: scale(0.98); opacity: 0.85; }
-
-.soc-btn .ico {
-  width: 38px; height: 38px;
-  border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.15rem;
-  flex-shrink: 0;
-}
-
-.soc-btn .lbl { flex: 1; line-height: 1.35; }
-.soc-btn .lbl small { display: block; font-size: 13px; font-weight: 400; opacity: 0.82; }
-.soc-btn .arrow { opacity: 0.4; font-size: 18px; }
-
-.soc-ig  { background: rgba(244,63,94,0.09); border-color: rgba(244,63,94,0.24); }
-.soc-ig .ico { background: rgba(244,63,94,0.16); }
-.soc-fb  { background: rgba(99,130,246,0.09); border-color: rgba(99,130,246,0.24); }
-.soc-fb .ico { background: rgba(99,130,246,0.16); }
-.soc-drive {
-  background: linear-gradient(135deg, rgba(249,115,22,0.24), rgba(251,146,60,0.14));
-  border-color: rgba(253,186,116,0.42);
-}
-.soc-drive .ico { background: linear-gradient(135deg, rgba(249,115,22,0.38), rgba(251,146,60,0.24)); }
-
-.stack { display: flex; flex-direction: column; gap: 11px; }
-
-/* ── INICIO ── */
-.hero-line {
-  font-size: 15px;
-  color: var(--soft);
-  font-weight: 400;
-  margin-bottom: 14px;
-  line-height: 1.5;
-}
-
-.carousel {
-  position: relative;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-}
-
-.carousel-track {
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-.carousel-track::-webkit-scrollbar { display: none; }
-
-.carousel-slide {
-  flex: 0 0 100%;
-  scroll-snap-align: center;
-  aspect-ratio: 4 / 5;
-  max-height: 68vh;
-  background: var(--card);
-}
-
-.carousel-slide img { width: 100%; height: 100%; display: block; object-fit: cover; }
-
-.carousel-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 38px; height: 38px;
-  border-radius: 50%;
-  border: 1px solid rgba(255,255,255,0.22);
-  background: rgba(18,11,7,0.55);
-  color: #fff;
-  font-size: 1.2rem;
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer;
-  z-index: 2;
-}
-.carousel-arrow.left { left: 10px; }
-.carousel-arrow.right { right: 10px; }
-
-.carousel-dots {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 12px 0 16px;
-}
-
-.carousel-dot {
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: rgba(59,29,10,0.22);
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  transition: background 0.2s, width 0.2s;
-}
-.carousel-dot.active {
-  background: linear-gradient(135deg, var(--orange-deep), var(--orange-light));
-  width: 16px;
-  border-radius: 4px;
-}
-
-.promo {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  background: linear-gradient(135deg, rgba(249,115,22,0.22), rgba(251,146,60,0.14));
-  border: 1px solid rgba(251,146,60,0.30);
-  border-radius: 14px;
-  padding: 13px 16px;
-  font-size: 14.5px;
-  color: #7c2d12;
-  line-height: 1.5;
-  margin-top: 12px;
-}
-
-.showcase {
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  margin: 22px 0 12px;
-  position: relative;
-}
-.showcase img { width: 100%; display: block; object-fit: cover; max-height: 340px; }
-.showcase-caption {
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  background: linear-gradient(to top, rgba(40,15,0,0.85) 0%, transparent 100%);
-  padding: 28px 16px 14px;
-  font-size: 13px;
-  color: #fff;
-}
-
-.info-block {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 18px;
-  margin-bottom: 10px;
-}
-.info-block h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
-.info-block p { font-size: 14.5px; color: var(--soft); font-weight: 400; line-height: 1.65; }
-
-/* ── QUIÉNES SOMOS ── */
-.about-logo {
-  width: 84px; height: 84px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid rgba(253,186,116,0.5);
-  box-shadow: 0 0 0 5px rgba(249,115,22,0.14);
-  display: block;
-  margin: 6px 0 20px;
-}
-
-.about-text p {
-  font-size: 17px;
-  color: var(--soft);
-  font-weight: 400;
-  line-height: 1.75;
-  margin-bottom: 14px;
-  max-width: 60ch;
-}
-
-.origin {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin: 22px 0 6px;
-  padding: 18px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: var(--card);
-}
-
-.origin-word { font-family: 'Playfair Display', serif; font-size: 1.35rem; }
-.origin-word small { display: block; font-family: 'DM Sans', sans-serif; font-size: 12.5px; color: var(--muted); font-weight: 400; }
-.origin-word.now { font-style: italic; }
-.origin-arrow { color: var(--accent); font-size: 1.3rem; }
-
-/* ── FOTOS Y UBICACIÓN ── */
-.about-photo {
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  margin: 0 0 20px;
-}
-.about-photo img { width: 100%; display: block; max-height: 420px; object-fit: cover; }
-.about-photo figcaption { font-size: 13px; color: var(--muted); padding: 8px 12px; background: var(--card); }
-
-.link-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 4px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(251,146,60,0.45);
-  background: linear-gradient(135deg, rgba(249,115,22,0.22), rgba(251,146,60,0.12));
-  color: var(--accent);
-  font-size: 14.5px;
-  font-weight: 600;
-  text-decoration: none;
-}
-.link-pill:active { opacity: 0.85; }
-
-#ubicacion, #faq-envios { scroll-margin-top: calc(var(--top) + 12px); }
-
-.loc-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 16px;
-  margin-bottom: 18px;
-}
-.loc-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
-.loc-card p { font-size: 14.5px; color: var(--soft); line-height: 1.6; margin-bottom: 12px; }
-.loc-card .soc-btn { margin-bottom: 14px; }
-.loc-img { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); margin-top: 12px; }
-.loc-img img { width: 100%; display: block; }
-.loc-img figcaption { font-size: 13px; color: var(--muted); padding: 7px 12px; background: var(--panel); }
-
-.faq-shot { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); margin-top: 12px; }
-.faq-shot img { width: 100%; display: block; }
-.faq-shot figcaption { font-size: 13px; color: var(--muted); padding: 7px 12px; background: var(--panel); }
-
-/* ── CATÁLOGO ── */
-.catalog-photo {
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  margin-bottom: 12px;
-}
-.catalog-photo img { width: 100%; display: block; }
-
-.btn-ig-cta {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 16px;
-  border-radius: 14px;
-  border: 1px solid rgba(244,63,94,0.40);
-  background: linear-gradient(135deg, rgba(244,63,94,0.22), rgba(244,63,94,0.12));
-  color: #881337;
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
-  margin: 22px 0 8px;
-}
-
-/* ── PREGUNTAS FRECUENTES ── */
-.faq-intro {
-  font-size: 15px;
-  color: var(--soft);
-  font-weight: 400;
-  margin-bottom: 16px;
-  max-width: 60ch;
-}
-
-.faq { display: flex; flex-direction: column; gap: 10px; }
-
-.faq-item {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
-  transition: border-color 0.2s, background 0.2s;
-}
-.faq-item[open] {
-  border-color: rgba(251,146,60,0.38);
-  background: linear-gradient(135deg, rgba(249,115,22,0.14), rgba(255,255,255,0.55));
-}
-
-.faq-item summary {
-  list-style: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 15px 16px;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.4;
-}
-.faq-item summary::-webkit-details-marker { display: none; }
-
-.faq-item summary::after {
-  content: '+';
-  flex-shrink: 0;
-  width: 26px; height: 26px;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 1;
-  color: #fff;
-  background: linear-gradient(135deg, var(--orange-deep), var(--orange-light));
-  transition: transform 0.2s;
-}
-.faq-item[open] summary::after { transform: rotate(45deg); }
-
-.faq-a { padding: 0 16px 16px; }
-.faq-a p, .faq-a li {
-  font-size: 15px;
-  color: var(--soft);
-  font-weight: 400;
-  line-height: 1.7;
-}
-.faq-a p + p, .faq-a p + ul, .faq-a ul + p { margin-top: 10px; }
-.faq-a ul { padding-left: 18px; }
-.faq-a li { margin-bottom: 4px; }
-.faq-a li::marker { color: var(--orange-light); }
-.faq-a strong { color: var(--ink); font-weight: 600; }
-.faq-a a { color: var(--accent); }
-
-/* ── CONTACTO ── */
-.contact-list {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 4px 18px;
-  margin-bottom: 18px;
-}
-.contact-detail {
-  display: flex;
-  align-items: flex-start;
-  gap: 11px;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 14.5px;
-  color: var(--soft);
-}
-.contact-detail:last-child { border-bottom: none; }
-.contact-detail .ico { font-size: 1rem; line-height: 1.5; }
-
-/* ── PANEL LATERAL ── */
-.side {
-  position: fixed;
-  top: var(--top);
-  bottom: calc(var(--nav) + var(--safe-b));
-  right: 0;
-  width: min(88vw, 360px);
-  background: var(--panel);
-  border-left: 1px solid var(--border);
-  z-index: 50;
-  display: flex;
-  flex-direction: column;
-  transform: translateX(100%);
-  transition: transform 0.28s ease, background 0.28s;
-}
-.side.open { transform: translateX(0); box-shadow: -12px 0 32px rgba(120,53,15,0.22); }
-/* contenido del panel cerrado: oculto (el lengüeta siempre queda visible) */
-.side > :not(.side-handle) { visibility: hidden; transition: visibility 0s linear 0.28s; }
-.side.open > :not(.side-handle) { visibility: visible; transition-delay: 0s; }
-/* con un panel abierto, la lengüeta del otro se acomoda al costado del abierto */
-body.panel-open .side:not(.open) {
-  transform: translateX(0);
-  background: transparent;
-  border-left-color: transparent;
-  pointer-events: none;
-  z-index: 51;
-}
-.side-handle { pointer-events: auto; }
-#panelPrecios .side-handle { top: 142px; }
-
-.side-handle {
-  position: absolute;
-  left: -40px;
-  top: 28px;
-  width: 40px;
-  padding: 14px 0;
-  border: none;
-  border-radius: 12px 0 0 12px;
-  background: linear-gradient(180deg, var(--orange-deep), var(--orange-light));
-  color: #fff;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  writing-mode: vertical-rl;
-  cursor: pointer;
-  box-shadow: -4px 4px 14px rgba(0,0,0,0.35);
-}
-
-.side-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--border);
-}
-.side-head h2 { font-size: 16px; font-weight: 600; }
-.side-close {
-  border: 1px solid var(--border);
-  background: var(--card);
-  color: var(--soft);
-  border-radius: 8px;
-  font-family: inherit;
-  font-size: 13px;
-  padding: 6px 10px;
-  cursor: pointer;
-}
-
-.side-body { flex: 1; overflow-y: auto; padding: 14px 16px; overscroll-behavior: contain; }
-
-/* lista de precios (Catálogo) */
-.pl-cat { font-family: 'Playfair Display', serif; font-size: 1.05rem; margin: 14px 0 6px; }
-.pl-cat:first-child { margin-top: 0; }
-.pl-sub { font-size: 12.5px; font-weight: 600; color: var(--accent); margin: 10px 0 4px; }
-.pl-item {
-  display: grid;
-  grid-template-columns: 40px 1fr auto;
-  gap: 10px;
-  align-items: center;
-  width: 100%;
-  padding: 7px 8px;
-  margin-bottom: 5px;
-  border: 1px solid var(--border);
-  border-radius: 11px;
-  background: var(--card);
-  color: var(--ink);
-  font-family: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: background 0.18s;
-}
-.pl-item:hover { background: rgba(255,255,255,0.85); }
-.pl-item .prod-img { width: 40px; height: 40px; border-radius: 8px; font-size: 1.15rem; }
-.pl-name { font-size: 13.5px; font-weight: 500; line-height: 1.3; }
-.pl-price { font-size: 14px; font-weight: 700; color: #9a3412; white-space: nowrap; }
-.pl-price.consult { font-size: 12.5px; font-weight: 400; font-style: italic; }
-.pl-foot { font-size: 12.5px; color: var(--muted); margin-top: 12px; line-height: 1.5; }
-.prod.flash { animation: flash 1.4s ease; }
-@keyframes flash { 0%, 40% { box-shadow: 0 0 0 3px var(--orange-light); } 100% { box-shadow: 0 0 0 0 transparent; } }
-
-/* reseñas */
-.review {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 13px 14px;
-  margin-bottom: 9px;
-}
-.review .stars { color: #d97706; font-size: 15px; letter-spacing: 2px; }
-.review p { font-size: 14.5px; color: var(--soft); font-weight: 400; margin: 4px 0 6px; line-height: 1.6; }
-.review small { font-size: 12.5px; color: var(--muted); }
-
-.review-form {
-  border-top: 1px solid var(--border);
-  padding: 12px 16px 14px;
-  background: var(--panel);
-}
-.review-form label { font-size: 13.5px; color: var(--soft); display: block; margin-bottom: 6px; }
-.review-form textarea {
-  width: 100%;
-  min-height: 64px;
-  resize: none;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: rgba(255,255,255,0.8);
-  color: var(--ink);
-  font-family: inherit;
-  font-size: 16px; /* evita zoom en iOS */
-  padding: 9px 11px;
-}
-.star-pick { display: flex; gap: 2px; margin: 8px 0; }
-.star-pick button {
-  background: none; border: none; cursor: pointer;
-  font-size: 24px; line-height: 1; padding: 2px 3px;
-  color: rgba(59,29,10,0.22);
-}
-.star-pick button.on { color: #f59e0b; }
-.review-form .send {
-  width: 100%;
-  border: none;
-  border-radius: 10px;
-  padding: 11px;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  color: #fff;
-  background: linear-gradient(135deg, var(--orange-deep), var(--orange-light));
-  cursor: pointer;
-}
-.form-note { font-size: 12.5px; color: var(--muted); margin-top: 7px; min-height: 16px; }
-
-/* ── CATÁLOGO: avisos, pasos y grilla de productos ── */
-.notice {
-  background: linear-gradient(135deg, rgba(249,115,22,0.22), rgba(251,146,60,0.14));
-  border: 1px solid rgba(251,146,60,0.40);
-  border-radius: 16px;
-  padding: 16px 18px;
-  margin: 18px 0 12px;
-}
-.notice h2 { font-size: 15px; font-weight: 700; letter-spacing: 0.04em; color: var(--accent); margin-bottom: 8px; }
-.notice ul { list-style: none; }
-.notice li { font-size: 14.5px; color: var(--soft); line-height: 1.55; padding: 3px 0; }
-.notice li strong { color: var(--ink); font-weight: 600; }
-.notice .disc {
-  font-size: 14.5px;
-  color: var(--soft);
-  line-height: 1.55;
-  margin-top: 8px;
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
-}
-
-.cat-head {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.3rem;
-  line-height: 1.25;
-  margin: 28px 0 10px;
-}
-
-.steps {
-  counter-reset: step;
-  list-style: none;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 4px 16px;
-}
-.steps li {
-  counter-increment: step;
-  position: relative;
-  padding: 12px 0 12px 40px;
-  border-bottom: 1px solid var(--border);
-  font-size: 14.5px;
-  color: var(--soft);
-  line-height: 1.6;
-}
-.steps li:last-child { border-bottom: none; }
-.steps li::before {
-  content: counter(step);
-  position: absolute;
-  left: 0; top: 12px;
-  width: 26px; height: 26px;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 13px;
-  font-weight: 600;
-  color: #fff;
-  background: linear-gradient(135deg, var(--orange-deep), var(--orange-light));
-}
-.steps li strong { color: var(--ink); font-weight: 600; }
-
-.cat-sub { font-size: 13.5px; font-weight: 600; color: var(--accent); margin: 18px 0 8px; }
-.prod-list { display: flex; flex-direction: column; gap: 10px; }
-
-.prod {
-  display: grid;
-  grid-template-columns: 84px 1fr auto;
-  gap: 12px;
-  align-items: center;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 10px;
-}
-.prod-img {
-  width: 84px; height: 84px;
-  border-radius: 10px;
-  overflow: hidden;
-  background: rgba(249,115,22,0.12);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.9rem;
-}
-.prod-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.prod-body h3 { font-size: 15px; font-weight: 600; line-height: 1.3; margin-bottom: 2px; }
-.prod-body p { font-size: 13.5px; color: var(--muted); font-weight: 400; line-height: 1.45; }
-.prod-price { text-align: right; font-size: 16px; font-weight: 700; color: #9a3412; white-space: nowrap; }
-.prod-price small { display: block; font-size: 11.5px; font-weight: 400; color: var(--muted); }
-.prod-price.consult { font-size: 13px; font-weight: 400; font-style: italic; color: var(--accent); white-space: normal; max-width: 96px; }
-
-@media (max-width: 440px) {
-  .prod { grid-template-columns: 72px 1fr; align-items: start; }
-  .prod-img { width: 72px; height: 72px; font-size: 1.6rem; }
-  .prod-price { grid-column: 2; text-align: left; }
-  .prod-price.consult { max-width: none; }
-}
-
-/* ── FOOTER ── */
-footer {
-  text-align: center;
-  padding: 30px 16px 28px;
-  color: var(--muted);
-  font-size: 12.5px;
-  position: relative;
-  z-index: 1;
-  border-top: 1px solid var(--border);
-  margin-top: 36px;
-}
-footer strong { color: var(--soft); }
-
-/* ── TABLET / ESCRITORIO ── */
-@media (min-width: 900px) {
-  :root { --top: 68px; --nav: 0px; }
-  body { padding-bottom: 0; }
-  .topbar { justify-content: space-between; padding: 0 28px; }
-  .nav {
-    position: static;
-    display: flex;
-    height: auto;
-    padding: 0;
-    border: none;
-    background: none;
-    gap: 6px;
-  }
-  .nav a { flex-direction: row; gap: 7px; padding: 8px 14px; border-radius: 10px; font-size: 14px; }
-  .nav svg { width: 17px; height: 17px; }
-  .nav a[aria-current="page"] { background: rgba(234,88,12,0.12); }
-  .side { bottom: 0; }
-}
-
-@media (min-width: 1100px) {
-  body.panel-open { padding-right: 360px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .side, .side > *, .pl-item, .carousel-dot, .soc-btn, .faq-item, .faq-item summary::after { transition: none; }
-  .carousel-track { scroll-behavior: auto; }
-  .prod.flash { animation: none; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --orange:#ff6a13; --orange-deep:#b34400; --orange-soft:#fff1e6;
+  --black:#000; --white:#fff; --ink:#17120f; --muted:#4d433d; --line:#eaded5;
+  --top:64px; --nav:66px; --safe-b:env(safe-area-inset-bottom,0px);
+  --display:'Bricolage Grotesque','Trebuchet MS',sans-serif;
+}
+body{font-family:'Figtree',system-ui,sans-serif;background:var(--white);color:var(--ink);font-size:17px;line-height:1.6;padding-bottom:calc(var(--nav) + var(--safe-b))}
+h1,h2{font-family:var(--display);font-weight:800;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+h3{line-height:1.3}
+a{color:var(--orange-deep)}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px}
+
+/* barra superior y menú */
+.topbar{position:sticky;top:0;z-index:60;height:var(--top);background:var(--black);color:var(--white)}
+.topbar .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--white);font-family:var(--display);font-weight:800;font-size:1.05rem}
+.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.brand b{color:var(--orange);font-weight:800}
+.nav{position:fixed;left:0;right:0;bottom:0;height:calc(var(--nav) + var(--safe-b));padding-bottom:var(--safe-b);background:var(--black);display:grid;grid-template-columns:repeat(5,1fr);z-index:60}
+.nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#d9d2cd;text-decoration:none;font-size:12px;font-weight:600;text-align:center;line-height:1.15}
+.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav a[aria-current="page"]{color:var(--orange)}
+
+/* guirnalda navideña */
+.lights{position:sticky;top:var(--top);z-index:40;height:30px;margin-bottom:-30px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='30'%3E%3Cpath d='M0 2 Q30 18 60 2 T120 2' fill='none' stroke='%237a6f68' stroke-width='1.5'/%3E%3Crect x='27' y='9' width='6' height='5' fill='%23555'/%3E%3Cellipse cx='30' cy='20' rx='5' ry='7' fill='%23ff6a13' stroke='%23fff' stroke-width='1.5'/%3E%3Crect x='87' y='9' width='6' height='5' fill='%23555'/%3E%3Cellipse cx='90' cy='20' rx='5' ry='7' fill='%23fff' stroke='%23ffb27a' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x;
+  animation:twinkle 1.8s ease-in-out infinite alternate}
+@keyframes twinkle{from{filter:drop-shadow(0 0 1px rgba(255,140,50,.3))}to{filter:drop-shadow(0 0 7px rgba(255,140,50,1))}}
+.no-xmas .lights,.no-xmas .xmas-only{display:none}
+
+/* aviso de diciembre */
+.alert{background:var(--orange);color:var(--black);text-align:center;padding:34px 16px 12px;font-weight:600;font-size:15.5px;line-height:1.4}
+.alert strong{font-weight:700;display:block;font-family:var(--display);font-size:1.05rem}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:2px solid transparent;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer}
+.btn-orange{background:var(--orange);color:var(--black)}
+.btn-black{background:var(--black);color:var(--white)}
+.btn-line{border-color:currentColor;color:inherit}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+
+/* inicio */
+.hero{background:var(--black);color:var(--white);padding:52px 0 40px}
+.hero .wrap{display:grid;gap:30px;align-items:center}
+.hero .wrap>*{min-width:0}
+.hero h1{font-size:clamp(2.5rem,9vw,4.4rem);margin-bottom:16px}
+.hero p{color:#e8e1dc;max-width:48ch;margin-bottom:22px}
+.carousel{position:relative;border-radius:22px;overflow:hidden;border:6px solid var(--orange);width:100%;max-width:460px;margin:0 auto;background:#2a2420}
+.carousel-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.carousel-track::-webkit-scrollbar{display:none}
+.carousel-slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/5}
+.carousel-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:none;background:rgba(0,0,0,.7);color:#fff;font-size:1.4rem;cursor:pointer}
+.carousel-arrow.left{left:10px}.carousel-arrow.right{right:10px}
+.carousel-dots{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:14px}
+.carousel-dot{width:8px;height:8px;border-radius:4px;border:none;background:#6b625d;cursor:pointer}
+.carousel-dot.active{width:22px;background:var(--orange)}
+
+.block{padding:44px 0}
+.block h2,.page h1{font-size:clamp(2rem,6vw,3rem);margin-bottom:18px}
+.block h3{font-size:18px;margin-bottom:6px}
+.features{display:grid;gap:26px}
+.features>div{border-top:4px solid var(--orange);padding-top:14px}
+.soft{background:var(--orange-soft)}
+.showcase{margin-bottom:34px;border-radius:20px;overflow:hidden}
+.showcase img{width:100%;max-height:420px;object-fit:cover;display:block}
+.page{padding:48px 0 52px}
+.lead{max-width:60ch;color:var(--muted);margin-bottom:22px}
+.link-pill{display:inline-block;padding:7px 14px;border-radius:999px;background:var(--black);color:var(--white);font-size:14.5px;font-weight:600;text-decoration:none}
+
+/* quiénes somos */
+.two{display:grid;gap:28px;align-items:start}
+.two>*{min-width:0}
+.about-text p{margin-bottom:14px;max-width:60ch}
+figure{border-radius:18px;overflow:hidden;background:var(--orange-soft)}
+figure img{width:100%;display:block}
+figcaption{font-size:14px;color:var(--muted);padding:9px 14px}
+
+/* catálogo */
+.cat-menu{display:grid;grid-template-columns:1fr 1fr;gap:8px;list-style:none;margin-bottom:28px}
+.cat-menu button{width:100%;height:100%;min-height:58px;display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:14px;border:2px solid var(--black);background:var(--white);color:var(--ink);font-size:14.5px;font-weight:700;line-height:1.25;text-align:left;cursor:pointer}
+.cat-menu button span{font-size:1.35rem}
+.cat-menu button[aria-pressed="true"]{background:var(--black);color:var(--white);border-color:var(--black);box-shadow:inset 0 -5px 0 var(--orange)}
+.cat-title{font-size:clamp(1.5rem,4.5vw,2.1rem);margin-bottom:16px;scroll-margin-top:calc(var(--top) + 36px)}
+.cat-sub{font-weight:700;margin:26px 0 10px}
+.prod-list{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.prod{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--white);scroll-margin-top:calc(var(--top) + 36px)}
+.prod-img{display:flex;align-items:center;justify-content:center;background:var(--orange-soft);overflow:hidden;font-size:2.8rem;aspect-ratio:4/3}
+.prod-img img{width:100%;height:100%;object-fit:cover;display:block}
+.prod-body{flex:1;display:flex;flex-direction:column;gap:7px;padding:15px}
+.prod-body h3{font-size:16.5px}
+.prod-body p{font-size:14.5px;color:var(--muted);line-height:1.45}
+.prod-price{margin-top:auto;padding-top:6px;font-family:var(--display);font-weight:800;font-size:1.5rem}
+.prod-body .btn{min-height:44px;padding:8px 14px;font-size:15px}
+.prod.flash{animation:flash 1.4s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 4px var(--orange)}100%{box-shadow:0 0 0 0 transparent}}
+.info{display:grid;gap:20px;margin-top:40px}
+.info>div{background:var(--orange-soft);border-radius:18px;padding:20px}
+.info h2{font-size:1.35rem;margin-bottom:10px}
+.info ul,.info ol{padding-left:20px;font-size:15.5px}
+.info li{margin-bottom:8px}
+
+/* preguntas */
+.faq{display:grid;gap:10px;max-width:760px;margin-bottom:24px}
+.faq-item{border:1px solid var(--line);border-radius:14px;scroll-margin-top:calc(var(--top) + 36px)}
+.faq-item[open]{border-color:var(--orange);background:var(--orange-soft)}
+.faq-item summary{cursor:pointer;padding:16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';font-size:1.4rem;line-height:1;color:var(--orange-deep)}
+.faq-item[open] summary::after{content:'−'}
+.faq-a{padding:0 16px 16px;font-size:16px}
+.faq-a p+p,.faq-a p+ul,.faq-a figure{margin-top:10px}
+.faq-a ul{padding-left:20px}
+
+/* contacto */
+.contact-cards{display:grid;gap:12px;margin-bottom:18px}
+.contact-card{display:block;border-radius:18px;padding:20px;text-decoration:none;background:var(--black);color:var(--white)}
+.contact-card b{display:block;font-family:var(--display);font-size:1.25rem;overflow-wrap:anywhere}
+.contact-card span{font-size:15px}
+.contact-card.wa{background:var(--orange);color:var(--black)}
+.hours{border:2px solid var(--black);border-radius:18px;padding:20px;margin-bottom:28px}
+.hours h2{font-size:1.5rem;margin-bottom:12px}
+.hours dl{display:grid;gap:14px}
+.hours dt{font-weight:700}
+.hours dd{color:var(--muted)}
+
+footer{background:var(--black);color:#d9d2cd;text-align:center;padding:30px 18px 96px;font-size:14.5px}
+footer strong{color:var(--white)}
+
+.wa-float{position:fixed;right:14px;bottom:calc(var(--nav) + var(--safe-b) + 14px);z-index:45;box-shadow:0 6px 18px rgba(0,0,0,.35);border-color:var(--white)}
+
+/* paneles laterales */
+.side{position:fixed;top:var(--top);bottom:calc(var(--nav) + var(--safe-b));right:0;width:min(88vw,370px);background:var(--white);z-index:50;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .28s ease}
+.side.open{transform:none;box-shadow:-12px 0 32px rgba(0,0,0,.3)}
+.side>:not(.side-handle){visibility:hidden}
+.side.open>:not(.side-handle){visibility:visible}
+.side[hidden]{display:none}
+.side-handle{position:absolute;left:-40px;top:44px;width:40px;padding:14px 0;border:2px solid var(--white);border-right:none;border-radius:12px 0 0 12px;background:var(--black);color:var(--white);font-size:14.5px;font-weight:700;writing-mode:vertical-rl;cursor:pointer}
+.side-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.side-head h2{font-size:1.2rem}
+.side-close{border:1px solid var(--line);background:var(--white);border-radius:8px;padding:6px 12px;cursor:pointer}
+.side-body{flex:1;overflow-y:auto;padding:14px 16px;overscroll-behavior:contain}
+.pl-cat{font-size:15.5px;margin:16px 0 8px}
+.pl-item{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;width:100%;padding:8px;margin-bottom:6px;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);text-align:left;cursor:pointer}
+.pl-item .prod-img{width:40px;height:40px;aspect-ratio:1;border-radius:8px;font-size:1.15rem}
+.pl-name{font-size:14px;line-height:1.3}
+.pl-price{font-weight:700;white-space:nowrap}
+.review{border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:9px}
+.review .stars{color:#c75000;letter-spacing:2px}
+.review small,.form-note,.empty{font-size:14px;color:var(--muted)}
+.review-form{border-top:1px solid var(--line);padding:12px 16px;background:var(--orange-soft)}
+.review-form label{font-size:14.5px;display:block;margin-bottom:6px}
+.review-form textarea{width:100%;min-height:62px;resize:none;border-radius:10px;border:1px solid var(--line);font:16px 'Figtree',sans-serif;padding:9px 11px}
+.star-pick{display:flex;gap:2px;margin:6px 0}
+.star-pick button{background:none;border:none;cursor:pointer;font-size:25px;color:#bfb0a5}
+.star-pick button.on{color:var(--orange)}
+.review-form .send{width:100%;border:none;border-radius:999px;padding:11px;font-weight:700;background:var(--black);color:var(--white);cursor:pointer}
+
+.view{scroll-margin-top:var(--top)}
+.js .view{display:none}
+.js .view.active{display:block}
+
+@media (min-width:760px){
+  .features{grid-template-columns:repeat(3,1fr)}
+  .info{grid-template-columns:1fr 1.3fr}
+  .two{grid-template-columns:1fr 1fr}
+  .contact-cards{grid-template-columns:1fr 1fr}
+  .hours dl{grid-template-columns:1fr 1fr}
+}
+@media (min-width:920px){
+  :root{--top:74px;--nav:0px}
+  body{padding-bottom:0}
+  .nav{position:static;display:flex;height:auto;padding:0;gap:4px}
+  .nav a{flex-direction:row;padding:10px 14px;border-radius:999px;font-size:15px}
+  .nav svg{display:none}
+  .nav a[aria-current="page"]{background:var(--orange);color:var(--black)}
+  .hero{padding:72px 0 56px}
+  .hero .wrap{grid-template-columns:1.15fr .85fr}
+  .cat-layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:32px;align-items:start}
+  .cat-menu{grid-template-columns:1fr;position:sticky;top:calc(var(--top) + 34px);margin:0}
+  .cat-menu button{min-height:52px}
+  footer{padding-bottom:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .lights,.prod.flash{animation:none}
+  .side{transition:none}
 }
 </style>
 </head>
 <body>
+<script>document.documentElement.className = 'js';</script>
 
 <header class="topbar">
-  <a class="brand" href="#inicio" aria-label="Estudio Gráfico Lumière, ir al inicio">
-    <img src="LOGO2.png" alt="">
-    <span>ESTUDIO GRÁFICO LUMIÈRE</span>
-  </a>
-
-  <nav class="nav" aria-label="Secciones">
-    <a href="#inicio" data-go="inicio">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
-      Inicio
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Estudio Gráfico Lumière, ir al inicio">
+      <img src="LOGO2.png" alt="" onerror="this.style.display='none'">
+      <span>Estudio Gráfico <b>Lumière</b></span>
     </a>
-    <a href="#quienes-somos" data-go="quienes-somos">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.7 0 4.5 1.8 4.5 4.5"/></svg>
-      Quiénes somos
-    </a>
-    <a href="#catalogo" data-go="catalogo">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>
-      Catálogo
-    </a>
-    <a href="#preguntas" data-go="preguntas">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17h.01"/></svg>
-      Preguntas
-    </a>
-    <a href="#contacto" data-go="contacto">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
-      Contacto
-    </a>
-  </nav>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#inicio" data-go="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
+      <a href="#quienes-somos" data-go="quienes-somos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.7 0 4.5 1.8 4.5 4.5"/></svg>Quiénes somos</a>
+      <a href="#catalogo" data-go="catalogo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>Catálogo</a>
+      <a href="#preguntas" data-go="preguntas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17h.01"/></svg>Preguntas</a>
+      <a href="#contacto" data-go="contacto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Contacto</a>
+    </nav>
+  </div>
 </header>
+<div class="lights" aria-hidden="true"></div>
 
-<main class="container">
-
-  <!-- ═════════ INICIO ═════════ -->
-  <section id="inicio" class="view" aria-label="Inicio">
-    <p class="hero-line">Somos Gabriela y Rodrigo, realizamos servicios de diseño gráfico, cartelería, remeras y productos personalizados para eventos. Te atendemos por Marketplace Facebook e Instagram.</p>
-    <div class="stack">
-      <a href="https://www.instagram.com/estudiograficolumiere?igsh=OWk0cGRwZG8wZ3Vk" target="_blank" rel="noopener" class="soc-btn soc-ig">
-        <div class="ico">📸</div>
-        <div class="lbl">Instagram <small>@estudiograficolumiere</small></div>
-        <span class="arrow">›</span>
-      </a>
-    </div>
-
-    <div class="carousel" id="clientsCarousel" style="margin-top:12px">
-      <div class="carousel-track" id="clientsTrack">
-        <div class="carousel-slide"><img src="1.png" alt="Cliente de Estudio Gráfico Lumière con marco selfie personalizado" fetchpriority="high" decoding="async"></div>
-        <div class="carousel-slide"><img src="2.png" alt="Cliente de Estudio Gráfico Lumière con marco selfie personalizado" loading="lazy" decoding="async"></div>
-        <div class="carousel-slide"><img src="3.png" alt="Cliente de Estudio Gráfico Lumière con marco selfie personalizado" loading="lazy" decoding="async"></div>
-        <div class="carousel-slide"><img src="4.png" alt="Cliente de Estudio Gráfico Lumière con marco selfie personalizado" loading="lazy" decoding="async"></div>
-        <div class="carousel-slide"><img src="5.png" alt="Cliente de Estudio Gráfico Lumière con marco selfie personalizado" loading="lazy" decoding="async"></div>
-        <div class="carousel-slide"><img src="6.png" alt="Cliente de Estudio Gráfico Lumière con marco selfie personalizado" loading="lazy" decoding="async"></div>
-        <div class="carousel-slide"><img src="7.png" alt="Cliente de Estudio Gráfico Lumière con marco selfie personalizado" loading="lazy" decoding="async"></div>
-        <div class="carousel-slide"><img src="8.png" alt="Cliente de Estudio Gráfico Lumière con marco selfie personalizado" loading="lazy" decoding="async"></div>
-        <div class="carousel-slide"><img src="9.png" alt="Cliente de Estudio Gráfico Lumière con marco selfie personalizado" loading="lazy" decoding="async"></div>
-        <div class="carousel-slide"><img src="10.png" alt="Cliente de Estudio Gráfico Lumière con marco selfie personalizado" loading="lazy" decoding="async"></div>
+<main>
+<!-- ═════ INICIO ═════ -->
+<section id="inicio" class="view active" aria-label="Inicio">
+  <div class="alert" id="decAlert"><strong>🎄 Atención, mes de diciembre</strong>Cerramos agenda de pedidos el 17 de diciembre. <span id="countdown"></span></div>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Tu fiesta, con tu nombre en grande</h1>
+        <p>Somos Gabriela y Rodrigo. Hacemos marcos selfie, cartelería, remeras y productos personalizados para eventos, en Córdoba y con envíos a todo el país.</p>
+        <div class="btns">
+          <a class="btn btn-orange" href="https://wa.me/5493513933213?text=Hola%20Lumi%C3%A8re!%20Quiero%20hacer%20una%20consulta." target="_blank" rel="noopener">Pedir por WhatsApp</a>
+          <a class="btn btn-line" href="#catalogo">Ver catálogo</a>
+        </div>
       </div>
-      <button class="carousel-arrow left" onclick="carouselMove(-1)" aria-label="Foto anterior">‹</button>
-      <button class="carousel-arrow right" onclick="carouselMove(1)" aria-label="Foto siguiente">›</button>
+      <div>
+        <div class="carousel">
+          <div class="carousel-track" id="clientsTrack">
+        <div class="carousel-slide"><img src="1.png" alt="Cliente de Estudio Gráfico Lumière con marco selfie personalizado" fetchpriority="high" decoding="async" onerror="this.style.visibility='hidden'"></div>
+        <div class="carousel-slide"><img src="2.png" alt="Cliente de Estudio Gráfico Lumière con marco selfie personalizado" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"></div>
+        <div class="carousel-slide"><img src="3.png" alt="Cliente de Estudio Gráfico Lumière con marco selfie personalizado" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"></div>
+        <div class="carousel-slide"><img src="4.png" alt="Cliente de Estudio Gráfico Lumière con marco selfie personalizado" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"></div>
+        <div class="carousel-slide"><img src="5.png" alt="Cliente de Estudio Gráfico Lumière con marco selfie personalizado" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"></div>
+        <div class="carousel-slide"><img src="6.png" alt="Cliente de Estudio Gráfico Lumière con marco selfie personalizado" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"></div>
+        <div class="carousel-slide"><img src="7.png" alt="Cliente de Estudio Gráfico Lumière con marco selfie personalizado" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"></div>
+        <div class="carousel-slide"><img src="8.png" alt="Cliente de Estudio Gráfico Lumière con marco selfie personalizado" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"></div>
+        <div class="carousel-slide"><img src="9.png" alt="Cliente de Estudio Gráfico Lumière con marco selfie personalizado" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"></div>
+        <div class="carousel-slide"><img src="10.png" alt="Cliente de Estudio Gráfico Lumière con marco selfie personalizado" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"></div>
+      </div>
+      
+          <button class="carousel-arrow left" onclick="carouselMove(-1)" aria-label="Foto anterior">‹</button>
+          <button class="carousel-arrow right" onclick="carouselMove(1)" aria-label="Foto siguiente">›</button>
+        </div>
+        <div class="carousel-dots" id="clientsDots"></div>
+      </div>
     </div>
-    <div class="carousel-dots" id="clientsDots"></div>
-
-    <a href="https://www.instagram.com/estudiograficolumiere?igsh=OWk0cGRwZG8wZ3Vk" target="_blank" rel="noopener" class="soc-btn soc-ig">
-      <div class="ico">👉</div>
-      <div class="lbl">MIRÁ NUESTROS TRABAJITOS AQUÍ <small>Más fotitos en @estudiograficolumiere</small></div>
-      <span class="arrow">›</span>
-    </a>
-
-    <div class="promo">
-      <span aria-hidden="true">✨</span>
-      <span><strong>Envíos a todo el país a través de Vía Cargo.</strong> Consultá por Instagram.</span>
+  </div>
+  <div class="block">
+    <div class="wrap">
+      <h2>Creamos para vos</h2>
+      <div class="features">
+        <div><h3>Catálogo actualizado</h3><p>Mostramos los productos más pedidos. Llevando varios tenés descuentos personalizados.</p></div>
+        <div><h3>Diseños a medida</h3><p>¿No encontrás lo que buscás? Lo diseñamos y sumamos ideas nuevas al catálogo.</p></div>
+        <div><h3>Envíos a todo el país</h3><p>Por Vía Cargo, a cargo del comprador. ¿Pedís un Uber Envíos? <a href="#preguntas" data-open="faq-envios">Mirá los pasos</a>.</p></div>
+      </div>
     </div>
-
-    <div class="showcase">
-      <img src="publicacion_1.png" alt="Marcos selfie y carteles personalizados — Estudio Gráfico Lumière" loading="lazy">
-      <div class="showcase-caption">Marcos selfie, carteles y props personalizados para tu momento especial</div>
+  </div>
+  <div class="block soft">
+    <div class="wrap">
+      <div class="showcase"><img src="publicacion_1.png" alt="Marcos selfie, carteles y props personalizados" loading="lazy" onerror="this.parentNode.style.display='none'"></div>
+      <h2>Mirá nuestros trabajitos</h2>
+      <p class="lead">Más fotitos en @estudiograficolumiere.</p>
+      <a class="btn btn-black" href="https://www.instagram.com/estudiograficolumiere?igsh=OWk0cGRwZG8wZ3Vk" target="_blank" rel="noopener">Abrir Instagram</a>
     </div>
+  </div>
+</section>
 
-    <div class="info-block">
-      <h3>📦 Catálogo disponible y actualizado en nuestra página</h3>
-      <p>Los productos mostrados son los más pedidos. Llevando varios productos tenés descuentos personalizados.</p>
+<!-- ═════ QUIÉNES SOMOS ═════ -->
+<section id="quienes-somos" class="view" aria-label="Quiénes somos">
+  <div class="page wrap">
+    <h1>Quiénes somos</h1>
+    <div class="two">
+      <div class="about-text">
+        <p>Somos un equipo de estudiantes jujeños en Córdoba.</p>
+        <p>Lumière comenzó como <strong>Rodela</strong>, el nombre que sus creadores, Gabriela y Rodrigo, le dieron al proyecto.</p>
+        <p>Hoy Lumière significa <strong>luz</strong>: cada pedido es un momento especial, dedicado al cliente.</p>
+        <p>Nos encontramos en zona norte, barrio San Martín: <strong>Bibliotecarios Argentinos 228, Depto. Planta Alta A1</strong>.</p>
+        <p><a href="#contacto" class="link-pill">📍 Mirar ubicación</a></p>
+      </div>
+      <figure><img src="GABRIELA-RODRIGO.png" alt="Gabriela y Rodrigo, fundadores de Estudio Gráfico Lumière" loading="lazy" onerror="this.parentNode.style.display='none'"><figcaption>Gabriela y Rodrigo</figcaption></figure>
     </div>
-    <div class="info-block">
-      <h3>✏️ Creamos para vos</h3>
-      <p>¿No encontrás lo que buscás? Podemos crear diseños a medida y sumar nuevas ideas a nuestro catálogo.</p>
+  </div>
+</section>
+
+<!-- ═════ CATÁLOGO ═════ -->
+<section id="catalogo" class="view" aria-label="Catálogo">
+  <div class="page wrap">
+    <h1>Catálogo</h1>
+    <p class="lead">Elegí una categoría. Podemos cambiar los colores y las frases de los diseños.</p>
+    <div class="btns" style="margin-bottom:28px">
+      <a class="btn btn-orange" href="https://drive.google.com/drive/folders/1MTqab9Gnc58E50zkSnqYdjyJUHxtWOX7?usp=drive_link" target="_blank" rel="noopener">Ver diseños</a>
+      <a class="btn btn-line" href="https://www.instagram.com/estudiograficolumiere?igsh=OWk0cGRwZG8wZ3Vk" target="_blank" rel="noopener">Trabajos en Instagram</a>
     </div>
-    <div class="info-block">
-      <h3>🚚 Envíos a todo el país</h3>
-      <p>¿No sos de Córdoba Capital? Envíos a todo el país a través de Vía Cargo, a cargo del comprador.</p>
-      <p style="margin-top:8px">¿Pedís un Uber Envíos? <a href="#faq-envios" class="link-pill" data-open="faq-envios">📦 PASOS</a></p>
+    <div class="cat-layout">
+      <ol class="cat-menu" id="catMenu" aria-label="Categorías"></ol>
+      <div id="productGrid"></div>
     </div>
-  </section>
-
-  <!-- ═════════ QUIÉNES SOMOS ═════════ -->
-  <section id="quienes-somos" class="view" aria-label="Quiénes somos">
-    <img src="LOGO2.png" alt="Logo de Lumière" class="about-logo">
-    <h2 class="view-title">Quiénes somos</h2>
-    <figure class="about-photo">
-      <img src="GABRIELA-RODRIGO.png" alt="Gabriela y Rodrigo, fundadores de Estudio Gráfico Lumière" loading="lazy" onerror="this.parentNode.style.display='none'">
-      <figcaption>Gabriela y Rodrigo</figcaption>
-    </figure>
-    <div class="about-text">
-      <p>Somos un equipo de estudiantes jujeños en Córdoba.</p>
-      <p>Actualmente nos encontramos en zona norte, en barrio San Martín</p>
-      <p>Nuestra dirección es Bibliotecarios Argentinos 228 Depto. Planta Alta A1. Colocá en el GPS <strong>Bibliotecarios Argentinos 228</strong> o la esquina <strong>Famatina 293</strong> para no desorientarte.</p>
-      <p><a href="#ubicacion" class="link-pill">📍 Mirar ubicación</a></p>
-      <p>Lumière comenzó como <strong>Rodela</strong>, el nombre que sus creadores, Gabriela y Rodrigo, le dieron al proyecto.</p>
-      <p>Hoy Lumière significa <strong>luz</strong>: cada pedido es un momento especial, dedicado al cliente.</p>
+    <div class="info">
+      <div>
+        <h2>Demoras</h2>
+        <ul>
+          <li><strong>Cartelería a prueba de agua, bandas, tutú y vinchas:</strong> 72 hs.</li>
+          <li><strong>Cartel en el día (no resiste agua):</strong> adicional de $15.000 por la logística de acomodar el pedido.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Cómo pagar y retirar</h2>
+        <ol>
+          <li>Para confirmar tu pedido se abona una <strong>seña del 50%</strong> y el resto contra entrega. Los productos de menos de $10.000 se abonan en su totalidad.</li>
+          <li>Así reservamos tu lugar en la agenda y empezamos a preparar tu pedido.</li>
+          <li>Para retirar podés acercarte o pedir <strong>Uber auto</strong> (marcos selfie y carteles grandes). <strong>Uber moto</strong> es solo para productos chicos. <a href="#preguntas" data-open="faq-envios">Ver pasos</a></li>
+          <li>Bibliotecarios Argentinos 228, Planta Alta A1. En el GPS podés poner la esquina Famatina 293.</li>
+        </ol>
+      </div>
     </div>
-    <div class="origin" aria-hidden="true">
-      <div class="origin-word">Rodela<small>el comienzo</small></div>
-      <div class="origin-arrow">→</div>
-      <div class="origin-word now">Lumière<small>luz</small></div>
-    </div>
-    <div class="stack">
-      <a href="https://www.instagram.com/estudiograficolumiere?igsh=OWk0cGRwZG8wZ3Vk" target="_blank" rel="noopener" class="soc-btn soc-ig">
-        <div class="ico">📸</div>
-        <div class="lbl">Instagram <small>@estudiograficolumiere</small></div>
-        <span class="arrow">›</span>
-      </a>
-    </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ═════════ CATÁLOGO ═════════ -->
-  <section id="catalogo" class="view" aria-label="Catálogo">
-    <h2 class="view-title">Catálogo</h2>
-    <a href="https://drive.google.com/drive/folders/1MTqab9Gnc58E50zkSnqYdjyJUHxtWOX7?usp=drive_link" target="_blank" rel="noopener" class="soc-btn soc-drive">
-      <div class="ico">➡️</div>
-      <div class="lbl">MIRÁ AQUÍ NUESTROS DISEÑOS<small>ELEGÍ EL DISEÑO QUE MÁS TE GUSTE (podemos modificar la paleta de colores, las frases) </small></div>
-      <span class="arrow">›</span>
-    </a>
-    <div class="stack" style="margin-top:11px">
-      <a href="https://www.instagram.com/estudiograficolumiere?igsh=OWk0cGRwZG8wZ3Vk" target="_blank" rel="noopener" class="soc-btn soc-ig">
-        <div class="ico">📸</div>
-        <div class="lbl">MIRÁ AQUÍ NUESTROS TRABAJITOS EN INSTAGRAM<small>@estudiograficolumiere</small></div>
-        <span class="arrow">›</span>
-      </a>
-    </div>
-
-    <div class="notice" role="note">
-      <h2>DEMORAS</h2>
-      <ul>
-        <li>💧 <strong>Cartelería a prueba de agua/banda/tutú/vinchas</strong> 72hs.</li>
-        <li>📄 <strong>Cartel papel 120gr + base de plástico (no a prueba de agua):</strong> 48hs.</li>
-        <li>📄 <strong>Carteles en el día (no a prueba de agua):</strong> EN EL DÍA - ADICIONAL DE $15.000 debido a la logística que implica acomodar el pedido.</li>
-      </ul>
-    </div>
-
-    <h2 class="cat-head">Método de pago e indicaciones para retirar</h2>
-    <ol class="steps">
-      <li>Para confirmar tu pedido y comenzar con el diseño, solicitamos el <strong>50% de seña y el 50% restante se abona contra entrega</strong>.</li>
-      <li>¡Así <strong>reservamos</strong> tu lugar en nuestra agenda y comenzamos a preparar tu pedido!</li>
-      <li><strong>Para retirar puedes acercarte o solicitar Uber auto</strong> para marcos selfie o carteles grandes. El <strong>Uber moto</strong> es solo para productos pequeños (remeras, tutú, bandas, otros). <a href="#faq-envios" class="link-pill" data-open="faq-envios">📦 PASOS</a></li>
-      <li><strong>Bibliotecarios Argentinos 228 Depto. Planta Alta A1.</strong> Colocá en el GPS esquina <strong>Famatina 293</strong> para no desorientarte.</li>
-
-    </ol>
-
-    <div id="productGrid"></div>
-
-    <div class="info-block" style="margin-top:22px">
-      <h3>✨ Otros productos</h3>
-      <p>Consultanos para introducir nuevas creaciones: si no encontrás lo que buscás, lo diseñamos para vos.</p>
-    </div>
-
-    <a href="https://www.instagram.com/estudiograficolumiere?igsh=OWk0cGRwZG8wZ3Vk" target="_blank" rel="noopener" class="btn-ig-cta">📸 Hacé tu consulta por Instagram</a>
-  </section>
-
-  <!-- ═════════ PREGUNTAS FRECUENTES ═════════ -->
-  <section id="preguntas" class="view" aria-label="Preguntas frecuentes">
-    <h2 class="view-title">Preguntas frecuentes</h2>
-    <p class="faq-intro">Tocá una pregunta para ver la respuesta. Si te queda alguna duda, escribinos por Instagram.</p>
-
+<!-- ═════ PREGUNTAS ═════ -->
+<section id="preguntas" class="view" aria-label="Preguntas frecuentes">
+  <div class="page wrap">
+    <h1>Preguntas frecuentes</h1>
+    <p class="lead">Tocá una pregunta para ver la respuesta.</p>
     <div class="faq">
 
       <details class="faq-item">
@@ -1007,7 +370,7 @@ footer strong { color: var(--soft); }
       <details class="faq-item">
         <summary>¿Cómo puedo pagar?</summary>
         <div class="faq-a">
-          <p>Se abona por transferencia: primero se seña el <strong>50%</strong> y, una vez terminado el pedido, se abona el resto.</p>
+          <p>Se abona por transferencia. Para confirmar tu pedido se abona una <strong>seña del 50%</strong> y el resto contra entrega. Los productos de menos de $10.000 se abonan en su totalidad.</p>
         </div>
       </details>
 
@@ -1035,7 +398,7 @@ footer strong { color: var(--soft); }
       <details class="faq-item">
         <summary>¿Cómo hago un pedido?</summary>
         <div class="faq-a">
-          <p>Podés escribirnos por <a href="https://www.instagram.com/estudiograficolumiere?igsh=OWk0cGRwZG8wZ3Vk" target="_blank" rel="noopener">Instagram</a> indicando qué producto necesitás, cantidad, fecha del evento y, si tenés, una idea o referencia del diseño.</p>
+          <p>Podés escribirnos por <a href="https://wa.me/5493513933213?text=Hola%20Lumi%C3%A8re!%20Quiero%20hacer%20una%20consulta." target="_blank" rel="noopener">WhatsApp (3513933213)</a>, por mail a <a href="mailto:estudiografico17@gmail.com">estudiografico17@gmail.com</a> o por <a href="https://www.instagram.com/estudiograficolumiere?igsh=OWk0cGRwZG8wZ3Vk" target="_blank" rel="noopener">Instagram</a> indicando qué producto necesitás, cantidad, fecha del evento y, si tenés, una idea o referencia del diseño.</p>
         </div>
       </details>
 
@@ -1046,83 +409,59 @@ footer strong { color: var(--soft); }
         </div>
       </details>
 
-      <details class="faq-item">
-        <summary>¿Puedo enviar mi propio diseño?</summary>
-        <div class="faq-a">
-          <p>Sí. Tu diseño <strong>no puede ser una imagen de IA</strong>, ya que no sale en la resolución correcta. Usá programas o páginas web de diseño.</p>
-          <p>Controlamos el tamaño del archivo, ya que la impresión es a gran escala y debe ser al menos de 15MB.</p>
-          <p>Te ofrecemos el marco personalizado para diseñarlo.</p>
+    </div>
+
+    
+    <a class="btn btn-orange" href="https://wa.me/5493513933213?text=Hola%20Lumi%C3%A8re!%20Quiero%20hacer%20una%20consulta." target="_blank" rel="noopener">¿Otra duda? Escribinos por WhatsApp</a>
+  </div>
+</section>
+
+<!-- ═════ CONTACTO ═════ -->
+<section id="contacto" class="view" aria-label="Contacto">
+  <div class="page wrap">
+    <h1>Contacto</h1>
+    <p class="lead">Dejanos tu consulta por WhatsApp o por mail.</p>
+    <div class="contact-cards">
+      <a class="contact-card wa" href="https://wa.me/5493513933213?text=Hola%20Lumi%C3%A8re!%20Quiero%20hacer%20una%20consulta." target="_blank" rel="noopener"><span>WhatsApp</span><b>3513933213</b></a>
+      <a class="contact-card" href="mailto:estudiografico17@gmail.com"><span>Mail</span><b>estudiografico17@gmail.com</b></a>
+      <a class="contact-card" href="https://www.instagram.com/estudiograficolumiere?igsh=OWk0cGRwZG8wZ3Vk" target="_blank" rel="noopener"><span>Instagram</span><b>@estudiograficolumiere</b></a>
+      <a class="contact-card" href="https://www.facebook.com/marketplace/profile/61582077473347/" target="_blank" rel="noopener"><span>Facebook Marketplace</span><b>Ver perfil</b></a>
+    </div>
+    <div class="hours">
+      <h2>Horarios de atención</h2>
+      <dl>
+        <div><dt>Por la mañana</dt><dd>Lunes a sábado, de 10 a 13 hs</dd></div>
+        <div><dt>Por la tarde</dt><dd>Lunes a viernes, de 15 a 18 hs</dd></div>
+      </dl>
+    </div>
+    <div class="two">
+      <div>
+        <h2 style="font-size:1.5rem;margin-bottom:10px">Cómo llegar</h2>
+        <p style="margin-bottom:14px">Bibliotecarios Argentinos 228, Depto. Planta Alta A1, barrio San Martín, Córdoba Capital. En el GPS poné Bibliotecarios Argentinos 228 o la esquina Famatina 293.</p>
+        <div class="btns">
+          <a class="btn btn-black" href="https://maps.app.goo.gl/DE2zbaaKyQhrmyGy8" target="_blank" rel="noopener">Abrir en Google Maps</a>
         </div>
-      </details>
-
-      <details class="faq-item">
-        <summary>¿Puedo elegir los colores?</summary>
-        <div class="faq-a">
-          <p>Sí, dependiendo del producto. Podemos adaptar la paleta de colores para que combine con la temática del evento.</p>
-        </div>
-      </details>
-
+      </div>
+      <div style="display:grid;gap:14px">
+        <figure><img src="CASA.png" alt="Frente de la casa de Estudio Gráfico Lumière" loading="lazy" onerror="this.parentNode.style.display='none'"><figcaption>Así es la casa: Planta Alta A1</figcaption></figure>
+        <figure><img src="MAPA.png" alt="Mapa de la zona en barrio San Martín" loading="lazy" onerror="this.parentNode.style.display='none'"><figcaption>Mapa de la zona</figcaption></figure>
+      </div>
     </div>
-
-    <a href="https://www.instagram.com/estudiograficolumiere?igsh=OWk0cGRwZG8wZ3Vk" target="_blank" rel="noopener" class="btn-ig-cta">📸 ¿Otra duda? Escribinos por Instagram</a>
-  </section>
-
-  <!-- ═════════ CONTACTO ═════════ -->
-  <section id="contacto" class="view" aria-label="Contacto">
-    <h2 class="view-title">Contacto</h2>
-
-    <div class="loc-card" id="ubicacion">
-      <h3>📍 Cómo llegar</h3>
-      <p>Bibliotecarios Argentinos 228 Depto. Planta Alta A1 · Barrio San Martín · Córdoba Capital. Colocá en el GPS <strong>Bibliotecarios Argentinos 228</strong> o la esquina <strong>Famatina 293</strong> para no desorientarte.</p>
-      <a href="https://maps.app.goo.gl/DE2zbaaKyQhrmyGy8" target="_blank" rel="noopener" class="soc-btn soc-drive">
-        <div class="ico">🧭</div>
-        <div class="lbl">Abrir en el GPS<small>Google Maps · Bibliotecarios Argentinos 228</small></div>
-        <span class="arrow">›</span>
-      </a>
-      <figure class="loc-img">
-        <img src="CASA.png" alt="Frente de la casa de Estudio Gráfico Lumière" loading="lazy" onerror="this.parentNode.style.display='none'">
-        <figcaption>Así es la casa: Planta Alta A1</figcaption>
-      </figure>
-      <figure class="loc-img">
-        <img src="MAPA.png" alt="Mapa con la ubicación de Estudio Gráfico Lumière en barrio San Martín" loading="lazy" onerror="this.parentNode.style.display='none'">
-        <figcaption>Mapa de la zona</figcaption>
-      </figure>
-    </div>
-
-    <div class="contact-list">
-      <div class="contact-detail"><span class="ico">📍</span><span>Bibliotecarios Argentinos 228 Depto. Planta Alta A1 (Para GPS colocar Bibliotecarios Argentinos 228 o esquina Famatina 293) · Barrio San Martín · Córdoba Capital, Argentina.</span></div>
-      <div class="contact-detail"><span class="ico">⏱</span><span>Demoras: según el producto (3 a 4 días).</span></div>
-      <div class="contact-detail"><span class="ico">📦</span><span>Catálogo completo en nuestra página web.</span></div>
-      <div class="contact-detail"><span class="ico">🚚</span><span>Envíos a todo el país.</span></div>
-    </div>
-
-    <div class="stack">
-      <a href="https://www.instagram.com/estudiograficolumiere?igsh=OWk0cGRwZG8wZ3Vk" target="_blank" rel="noopener" class="soc-btn soc-ig">
-        <div class="ico">📸</div>
-        <div class="lbl">Instagram <small>@estudiograficolumiere</small></div>
-        <span class="arrow">›</span>
-      </a>
-      <a href="https://www.facebook.com/marketplace/profile/61582077473347/" target="_blank" rel="noopener" class="soc-btn soc-fb">
-        <div class="ico">🛍️</div>
-        <div class="lbl">Facebook Marketplace <small>Ver perfil</small></div>
-        <span class="arrow">›</span>
-      </a>
-    </div>
-  </section>
-
-  <footer>
-    <strong>ESTUDIO GRÁFICO LUMIÈRE</strong> · Córdoba Capital, Argentina<br>
-    <span style="display:block;margin-top:5px">Diseño Gráfico · Gabriela Farfan y Rodrigo Ortuño</span>
-  </footer>
+  </div>
+</section>
 </main>
 
-<!-- ═════════ PANEL: RESEÑAS (Inicio) ═════════ -->
+<footer>
+  <p class="xmas-only">🎄 ¡Felices fiestas! Gracias por celebrar con nosotros.</p>
+  <strong>Estudio Gráfico Lumière</strong> · Córdoba Capital, Argentina<br>
+  Diseño gráfico: Gabriela Farfan y Rodrigo Ortuño
+</footer>
+
+<a class="btn btn-orange wa-float" href="https://wa.me/5493513933213?text=Hola%20Lumi%C3%A8re!%20Quiero%20hacer%20una%20consulta." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al 3513933213">💬 WhatsApp</a>
+
 <aside class="side" id="panelResenas" aria-label="Reseñas de clientes">
   <button class="side-handle" type="button" aria-expanded="false" aria-controls="panelResenas">Reseñas</button>
-  <div class="side-head">
-    <h2>Reseñas de clientes</h2>
-    <button class="side-close" type="button">Ocultar</button>
-  </div>
+  <div class="side-head"><h2>Reseñas de clientes</h2><button class="side-close" type="button">Ocultar</button></div>
   <div class="side-body" id="reviewList"></div>
   <form class="review-form" id="reviewForm" novalidate>
     <label for="reviewText">Dejá tu reseña (es anónima)</label>
@@ -1134,101 +473,36 @@ footer strong { color: var(--soft); }
   </form>
 </aside>
 
-<!-- ═════════ PANEL: LISTA DE PRECIOS (Catálogo) ═════════ -->
-<aside class="side" id="panelPrecios" aria-label="Lista de precios">
+<aside class="side" id="panelPrecios" aria-label="Lista de precios" hidden>
   <button class="side-handle" type="button" aria-expanded="false" aria-controls="panelPrecios">Precios</button>
-  <div class="side-head">
-    <h2>Productos y precios</h2>
-    <button class="side-close" type="button">Ocultar</button>
-  </div>
+  <div class="side-head"><h2>Productos y precios</h2><button class="side-close" type="button">Ocultar</button></div>
   <div class="side-body" id="priceList"></div>
 </aside>
 
 <script>
-/* ── NAVEGACIÓN: TODO EN UNA PÁGINA ──
-   Los botones del menú bajan hasta cada sección y se marca la que estás viendo. */
-var VIEWS = ['inicio', 'quienes-somos', 'catalogo', 'preguntas', 'contacto'];
-var wide = window.matchMedia('(min-width: 1100px)');
-var sections = VIEWS.map(function (id) { return document.getElementById(id); });
+/* ── FIESTAS Y CIERRE DE AGENDA (fecha de Argentina) ── */
+(function () {
+  var hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Cordoba' }).format(new Date());
+  var faltan = Math.round((Date.parse('2026-12-17') - Date.parse(hoy)) / 86400000);
+  var aviso = document.getElementById('decAlert');
+  if (hoy > '2026-12-31') aviso.hidden = true;
+  else if (faltan < 0) aviso.innerHTML = '<strong>🎄 Agenda de diciembre cerrada</strong>Cerramos los pedidos el 17 de diciembre.';
+  else document.getElementById('countdown').textContent = faltan === 0 ? '¡Hoy es el último día!' : faltan === 1 ? '¡Queda 1 día!' : 'Quedan ' + faltan + ' días.';
+  if (hoy > '2027-01-06') document.body.classList.add('no-xmas');
+})();
 
-function markNav(id) {
-  document.querySelectorAll('.nav a').forEach(function (a) {
-    if (a.dataset.go === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-  });
-}
-
-var spyTick = false;
-function spy() {
-  spyTick = false;
-  var line = document.querySelector('.topbar').offsetHeight + window.innerHeight * 0.3;
-  var current = VIEWS[0];
-  sections.forEach(function (sec) { if (sec.getBoundingClientRect().top <= line) current = sec.id; });
-  // al llegar al final de la página, marca la última sección
-  if (window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4) current = VIEWS[VIEWS.length - 1];
-  markNav(current);
-}
-window.addEventListener('scroll', function () {
-  if (!spyTick) { spyTick = true; requestAnimationFrame(spy); }
-}, { passive: true });
-window.addEventListener('resize', spy);
-
-document.querySelectorAll('.nav a, .brand').forEach(function (a) {
-  a.addEventListener('click', function () {
-    var id = (a.getAttribute('href') || '').slice(1);
-    if (a.dataset.go) markNav(id);
-  });
-});
-
-/* ── ENLACES "PASOS": abren la pregunta de envíos y bajan hasta ella ── */
-function openFaq(id) {
-  var d = document.getElementById(id);
-  if (!d) return;
-  d.open = true;
-  d.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-document.querySelectorAll('[data-open]').forEach(function (a) {
-  a.addEventListener('click', function (e) { e.preventDefault(); openFaq(a.dataset.open); });
-});
-
-/* ── PANELES LATERALES (se pueden ocultar) ── */
+/* ── PANELES LATERALES ── */
 function setPanel(p, open) {
-  // un panel por vez: al abrir uno se cierra el otro
-  if (open) document.querySelectorAll('.side.open').forEach(function (o) {
-    if (o !== p) { o.classList.remove('open'); o.querySelector('.side-handle').setAttribute('aria-expanded', 'false'); }
-  });
   p.classList.toggle('open', open);
   p.querySelector('.side-handle').setAttribute('aria-expanded', open ? 'true' : 'false');
-  syncBodyPanel();
 }
-
-function syncBodyPanel() {
-  document.body.classList.toggle('panel-open', !!document.querySelector('.side.open'));
-}
-
 document.querySelectorAll('.side').forEach(function (p) {
   p.querySelector('.side-handle').addEventListener('click', function () { setPanel(p, !p.classList.contains('open')); });
   p.querySelector('.side-close').addEventListener('click', function () { setPanel(p, false); });
 });
 document.addEventListener('keydown', function (e) {
-  if (e.key !== 'Escape') return;
-  var p = document.querySelector('.side.open');
-  if (p) setPanel(p, false);
+  if (e.key === 'Escape') document.querySelectorAll('.side.open').forEach(function (p) { setPanel(p, false); });
 });
-
-/* ── RESEÑAS ── */
-/* Reseñas de ejemplo: reemplazalas por opiniones reales de tus clientes. */
-var SEED_REVIEWS = [
-  { s: 5, t: 'Llegaron a tiempo, están hermosos.' },
-  { s: 5, t: 'Pedí las bandas y quedaron geniales.' },
-  { s: 5, t: 'Excelente atención.' },
-  { s: 5, t: 'Los carteles de mano fueron un éxito.' },
-  { s: 5, t: 'Hicimos remeras para el grupo de egresados.' },
-  { s: 5, t: 'Me olvidé de encargar a tiempo y con la entrega en el día me salvaron.' },
-  { s: 5, t: 'Se nota el cariño' },
-  { s: 5, t: 'Me hicieron un diseño a medida.' },
-  { s: 4, t: 'Muy buenos precios.' },
-  { s: 5, t: 'Me llegó a otra provincia sin problemas.' }
-];
 
 /* ═══ CONFIGURACIÓN DE RESEÑAS (completá estos 4 datos, ver instrucciones) ═══
    Mientras estén vacíos, las reseñas nuevas solo se ven en el dispositivo de quien las escribe. */
@@ -1288,7 +562,7 @@ function loadApprovedReviews() {
       realReviews = out.reverse().slice(0, 30);
       renderReviews();
     })
-    .catch(function () { reviewsRequested = false; /* si falla, quedan las de ejemplo y se reintenta al abrir el panel */ });
+    .catch(function () { reviewsRequested = false; /* si falla, se reintenta al abrir el panel */ });
 }
 
 function starsText(n) { return '★'.repeat(n) + '☆'.repeat(5 - n); }
@@ -1296,10 +570,17 @@ function starsText(n) { return '★'.repeat(n) + '☆'.repeat(5 - n); }
 function renderReviews() {
   var list = document.getElementById('reviewList');
   list.innerHTML = '';
-  // orden: las tuyas (si todavía no llegaron a la hoja), las de la hoja y, al final, las de ejemplo que se conservan
+  // orden: las tuyas (si todavía no llegaron a la hoja) y las de la hoja
   var sheetTexts = realReviews.map(function (r) { return r.t; });
   var mine = userReviews.filter(function (r) { return sheetTexts.indexOf(r.t) === -1; });
-  mine.concat(realReviews, SEED_REVIEWS).forEach(function (r) {
+  var all = mine.concat(realReviews);
+  if (!all.length) {
+    var empty = document.createElement('p');
+    empty.className = 'empty';
+    empty.textContent = 'Todavía no hay reseñas para mostrar. Si ya compraste, ¡dejá la primera!';
+    list.appendChild(empty);
+  }
+  all.forEach(function (r) {
     var d = document.createElement('div');
     d.className = 'review';
     var st = document.createElement('div'); st.className = 'stars'; st.textContent = starsText(r.s);
@@ -1376,6 +657,7 @@ if (document.readyState === 'complete') loadApprovedReviews();
 else window.addEventListener('load', loadApprovedReviews);
 document.querySelector('#panelResenas .side-handle').addEventListener('click', loadApprovedReviews);
 
+
 /* ── CARRUSEL DE CLIENTES ── */
 (function () {
   var track = document.getElementById('clientsTrack');
@@ -1388,7 +670,7 @@ document.querySelector('#panelResenas .side-handle').addEventListener('click', l
     dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
     dot.setAttribute('aria-label', 'Ir a la foto ' + (i + 1));
     dot.addEventListener('click', function () {
-      slides[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
     });
     dotsWrap.appendChild(dot);
   });
@@ -1417,70 +699,81 @@ document.querySelector('#panelResenas .side-handle').addEventListener('click', l
 
   window.carouselMove = function (dir) {
     var next = Math.min(Math.max(currentIndex() + dir, 0), slides.length - 1);
-    slides[next].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    track.scrollTo({ left: next * track.clientWidth, behavior: 'smooth' });
   };
 })();
 
-/* ── CATÁLOGO: PRODUCTOS ──
+
+/* ── CATÁLOGO ──
    Para cambiar un precio o un texto, editá esta lista.
-   img: número de la foto → busca PRODUCTO{n}.png (o .jpg). Si no hay foto, se muestra el ícono (ico).
-   price: null = "Consultar".  extra: texto chico debajo del precio. */
+   img: número de la foto → busca PRODUCTO{n}.png (o .jpg). Si no hay foto, se muestra el ícono.
+   price: null = "Consultar". */
+var EN24 = ' Entrega en 24 hs: +$15.000 por la logística.';
+var MEDIDAS = 'Circular 70cm x 80cm o rectangular 100cm x 60cm.';
 var CATALOG = [
-  { title: 'Combos', groups: [
+  { id: 'carteleria', title: 'Cartelería y marcos selfies', ico: '🖼️', groups: [
     { name: null, items: [
-      { img: null, ico: '🎁', name: 'Combo 1: marco selfie (70cm circular o 100cmx60cm) + remera + banda + 4 cartelitos de mano de regalo', desc: 'Todo lo que necesitás para tu evento en un solo pedido.', price: '$80.000' },
-      { img: null, ico: '🎁', name: 'Combo 2: marco selfie (70cm circular o 100cmx60cm) + tutú + banda personalizada + vincha + 4 cartelitos de mano de regalo', desc: 'El combo más completo para recibidas y egresados.', price: '$87.000' },
-      { img: null, ico: '🎁', name: 'Combo 3: tutú + vincha', desc: 'Ideal para sumar un look especial.', price: '$28.000' }
-    ]}
-  ]},
-  { title: 'Cartelería', groups: [
-    { name: null, items: [
-      { img: 1, ico: '🪧', name: 'Cartel franja 100cmx40cm + 2 cartelitos de mano de regalo', desc: 'Personalizado. 100cm × 40 cm.', price: '$40.000' },
-      { img: 6, ico: '✏️', name: 'Marco selfie + 4 cartelitos de mano de regalo (circular 70cmx80cm o rectangular 100cmx60cm )', desc: 'Ideas hechas realidad', price: '$50.000' },
-      { img: 9, ico: '🌸', name: 'Marco con flores artificiales + 4 cartelitos de mano de regalo (circular 70cmx80cm o rectangular 100cmx60cm )', desc: 'ELegí tus colores favoritos.', price: '$75.000' },
-      { img: 3, ico: '⭕', name: 'Marco selfie circular 1m x 1m + 4 cartelitos', desc: 'Circular 1m x 1m. 4 carteles de mano de regalo.', price: '$60.000' },
-      { img: 9, ico: '🌸', name: 'Marco circular 1m x 1m con flores artificiales + 4 cartelitos', desc: 'Circular 1m x 1m. 4 carteles de mano de regalo.', price: '$95.000' },
-      { img: 4, ico: '📐', name: 'Medidas especiales y otros materiales', desc: 'Consultanos medidas especiales y otros materiales.', price: null }
-    ]},
-    { name: 'ADICIONALES', items: [
-      { img: 5, ico: '🛡️', name: '4 cartelitos de mano de regalo con tu MARCO SELFIE', desc: 'frases a elección', price: 'Sin costo' },
-      { img: 5, ico: '🛡️', name: 'Reforzado', desc: 'Marco reforzado.', price: 'Sin costo' },
-      { img: 10, ico: '⚡', name: 'Listo en el día paga un adicional debido a la logística', desc: 'Impresión de alta calidad en papel', price: '+$15.000' },
-      { img: 10, ico: '⚡', name: 'Plastificado sobre impresión en papel', desc: 'Resistente al agua', price: '+$8.000' }
-    ]}
-  ]},
-  { title: 'Estampados', groups: [
-    { name: null, items: [
-      { img: 11, ico: '👕', name: 'Remera, 1 estampado 14 a XL', desc: 'Hasta talle XL.', price: '$25.000' },
-      { img: 12, ico: '👕', name: 'Remera, 1 estampado XXL-XXXL', desc: 'Desde talle XXL.', price: '$28.000' },
-      { img: 24, ico: '🎗️', name: 'Vinchas 10 unidades', desc: '4cm de ancho x 1,5 m. de largo', price: '$35.000' },
-      { img: 13, ico: '🎗️', name: 'Banda, frases listas para estampar', desc: '7 cm de ancho × 2m. de largo.', price: '$7.000' },
-      { img: 14, ico: '🎗️', name: 'Banda personalizada', desc: '7 cm de ancho × 2m. de largo.', price: '$12.000' },
-      { img: 25, ico: '🎗️', name: 'Cinta para ramos personalizada 10 unidades', desc: '7cm/4cm de ancho × 1,5m. de largo.', price: '$35.000' }
-    ]},
-    { name: 'ADICIONALES', items: [
-      { img: 15, ico: '👕', name: 'Remera doble estampado', desc: 'Sumá un segundo estampado a tu remera.', price: '+$7.000' },
-    ]}
-  ]},
-  { title: 'Recibidas, casamientos, baby shower y más', groups: [
-    { name: null, items: [
-      { img: 17, ico: '🩰', name: 'Tutú', desc: 'Hasta talle 44.', price: '$15.000' },
-      { img: 18, ico: '👑', name: 'Vincha con flores y piedrería', desc: 'Vincha decorada con flores y piedrería.', price: '$15.000' },
+      { img: 1, ico: '🪧', name: 'Cartel franja 100cm x 40cm + 2 cartelitos de mano de regalo', desc: 'Personalizado.' + EN24, price: '$40.000' },
+      { img: 6, ico: '✏️', name: 'Marco selfie + 4 cartelitos de mano de regalo', desc: MEDIDAS + EN24, price: '$50.000' },
+      { img: 9, ico: '🌸', name: 'Marco con flores artificiales + 4 cartelitos de mano de regalo', desc: MEDIDAS + ' Elegí tus colores favoritos.' + EN24, price: '$75.000' },
+      { img: 3, ico: '⭕', name: 'Marco selfie circular 1m x 1m + 4 cartelitos', desc: '4 carteles de mano de regalo.' + EN24, price: '$60.000' },
+      { img: 9, ico: '🌸', name: 'Marco circular 1m x 1m con flores artificiales + 4 cartelitos', desc: '4 carteles de mano de regalo.' + EN24, price: '$95.000' },
       { img: 19, ico: '🪧', name: 'Carteles de mano', desc: 'Precio por unidad.', price: '$2.500' },
+      { img: 4, ico: '📐', name: 'Medidas especiales y otros materiales', desc: 'Consultanos.', price: null }
+    ]},
+    { name: 'Adicionales', items: [
+      { img: 5, ico: '🎁', name: '4 cartelitos de mano de regalo con tu marco selfie', desc: 'Frases a elección.', price: 'Sin costo' },
+      { img: 5, ico: '🛡️', name: 'Reforzado', desc: 'Marco reforzado.', price: 'Sin costo' },
+      { img: 10, ico: '⚡', name: 'Listo en el día', desc: 'Impresión de alta calidad en papel. Adicional por la logística.', price: '+$15.000' },
+      { img: 10, ico: '💧', name: 'Plastificado sobre impresión en papel', desc: 'Resistente al agua.', price: '+$8.000' }
+    ]}
+  ]},
+  { id: 'remeras', title: 'Remeras estampadas', ico: '👕', groups: [
+    { name: null, items: [
+      { img: 11, ico: '👕', name: 'Remera, 1 estampado, talle 14 a XL', desc: 'Hasta talle XL.', price: '$25.000' },
+      { img: 12, ico: '👕', name: 'Remera, 1 estampado, XXL a XXXL', desc: 'Desde talle XXL.', price: '$28.000' }
+    ]},
+    { name: 'Adicionales', items: [
+      { img: 15, ico: '👕', name: 'Remera doble estampado', desc: 'Sumá un segundo estampado.', price: '+$7.000' }
+    ]}
+  ]},
+  { id: 'bandas', title: 'Bandas', ico: '🎗️', groups: [
+    { name: null, items: [
+      { img: 13, ico: '🎗️', name: 'Banda con frases listas para estampar', desc: '7 cm de ancho x 2 m de largo.', price: '$7.000' },
+      { img: 14, ico: '🎗️', name: 'Banda personalizada', desc: '7 cm de ancho x 2 m de largo.', price: '$12.000' },
+      { img: 25, ico: '💐', name: 'Cinta para ramos personalizada, 10 unidades', desc: '7 cm o 4 cm de ancho x 1,5 m de largo.', price: '$35.000' }
+    ]},
+    { name: 'Para egresados, por cantidad', items: [
+      { img: null, ico: '🎓', name: 'Bandas, más de 20 unidades', desc: 'Precio por unidad.', price: '$4.000' },
+      { img: null, ico: '🎓', name: 'Bandas, a partir de 30 unidades', desc: 'Precio por unidad. Otros colores a elección.', price: '$3.500' }
+    ]}
+  ]},
+  { id: 'tutu', title: 'Tutú', ico: '🩰', groups: [
+    { name: null, items: [ { img: 17, ico: '🩰', name: 'Tutú', desc: 'Hasta talle 44.', price: '$15.000' } ]}
+  ]},
+  { id: 'vinchas', title: 'Vinchas', ico: '👑', groups: [
+    { name: null, items: [
+      { img: 18, ico: '👑', name: 'Vincha con flores y piedrería', desc: 'Vincha decorada.', price: '$15.000' },
+      { img: 24, ico: '🎗️', name: 'Vinchas, 10 unidades', desc: '4 cm de ancho x 1,5 m de largo.', price: '$35.000' }
+    ]}
+  ]},
+  { id: 'mascotas', title: 'Accesorios para mascotas', ico: '🐾', groups: [
+    { name: null, items: [
       { img: 20, ico: '🐶', name: 'Tutú para mascotas', desc: 'Medida personalizada.', price: '$8.000' },
       { img: 21, ico: '🐾', name: 'Bandana personalizada para mascotas', desc: 'Personalizada a tu gusto.', price: '$12.000' }
     ]}
   ]},
-  { title: 'Egresados', groups: [
-    { name: 'BANDAS', items: [
-      { img: null, ico: '🎗️', name: 'Bandas, a partir de 30 unidades', desc: 'Precio por unidad. Otros colores a elección.', price: '$3.500' },
-      { img: null, ico: '🎗️', name: 'Bandas, más de 20 unidades', desc: 'Precio por unidad.', price: '$4.000' }
+  { id: 'papeleria', title: 'Papelería', ico: '📄', groups: [
+    { name: null, items: [
+      { img: 22, ico: '⭐', name: 'Stickers sin corte', desc: 'Diseño e impresión. Plancha de 32 x 47 cm.', price: '$9.000' },
+      { img: 23, ico: '🎓', name: 'Diplomas', desc: 'Diseño e impresión en papel 200 gr, A4. Descuentos por cantidad.', price: '$2.500' }
     ]}
   ]},
-  { title: 'Impresiones', groups: [
+  { id: 'combos', title: 'Combos', ico: '🎁', groups: [
     { name: null, items: [
-      { img: 22, ico: '⭐', name: 'Stickers sin corte', desc: 'Diseño e impresión. Plancha de 32 × 47 cm.', price: '$9.000' },
-      { img: 23, ico: '🎓', name: 'Diplomas', desc: 'Diseño e impresión. Papel 200 gr, tamaño A4. Descuentos por cantidad.', price: '$2.500' }
+      { img: null, ico: '🎁', name: 'Combo 1: marco selfie + remera + banda + 4 cartelitos de mano de regalo', desc: 'Marco de 70cm circular o 100cm x 60cm. Todo para tu evento en un pedido.', price: '$80.000' },
+      { img: null, ico: '🎁', name: 'Combo 2: marco selfie + tutú + banda personalizada + vincha + 4 cartelitos de regalo', desc: 'Marco de 70cm circular o 100cm x 60cm. Ideal para recibidas y egresados.', price: '$87.000' },
+      { img: null, ico: '🎁', name: 'Combo 3: tutú + vincha', desc: 'Para sumar un look especial.', price: '$28.000' }
     ]}
   ]}
 ];
@@ -1538,104 +831,108 @@ function fillProductImage(box, p) {
   if (lazyIO) lazyIO.observe(box); else loadInto(box);
 }
 
+
+function el(tag, cls, text) {
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text) n.textContent = text;
+  return n;
+}
+
+var menu = document.getElementById('catMenu');
+var grid = document.getElementById('productGrid');
+var priceRoot = document.getElementById('priceList');
 var prodCount = 0;
 
-function renderCatalog() {
-  var root = document.getElementById('productGrid');
-  if (!root) return;
-  CATALOG.forEach(function (sec) {
-    var h = document.createElement('h2');
-    h.className = 'cat-head';
-    h.textContent = sec.title;
-    root.appendChild(h);
-    sec.groups.forEach(function (g) {
-      if (g.name) {
-        var sub = document.createElement('p');
-        sub.className = 'cat-sub';
-        sub.textContent = g.name;
-        root.appendChild(sub);
-      }
-      var list = document.createElement('div');
-      list.className = 'prod-list';
-      g.items.forEach(function (p) {
-        var row = document.createElement('article');
-        row.className = 'prod';
-        row.id = 'prod-' + (++prodCount);
-        p._id = row.id;
-        var box = document.createElement('div');
-        box.className = 'prod-img';
-        fillProductImage(box, p);
-        var body = document.createElement('div');
-        body.className = 'prod-body';
-        var t = document.createElement('h3'); t.textContent = p.name;
-        var d = document.createElement('p'); d.textContent = p.desc;
-        body.appendChild(t); body.appendChild(d);
-        var pr = document.createElement('div');
-        pr.className = 'prod-price' + (p.price ? '' : ' consult');
-        pr.textContent = p.price || 'Consultar';
-        row.appendChild(box); row.appendChild(body); row.appendChild(pr);
-        list.appendChild(row);
+CATALOG.forEach(function (sec) {
+  var li = el('li'), tab = el('button');
+  tab.type = 'button';
+  tab.dataset.cat = sec.id;
+  var icon = el('span', '', sec.ico); icon.setAttribute('aria-hidden', 'true');
+  tab.appendChild(icon); tab.appendChild(document.createTextNode(sec.title));
+  tab.addEventListener('click', function () { location.hash = 'catalogo/' + sec.id; });
+  li.appendChild(tab); menu.appendChild(li);
+
+  var panel = el('div'); panel.id = 'cat-' + sec.id; panel.hidden = true;
+  panel.appendChild(el('h2', 'cat-title', sec.title));
+  priceRoot.appendChild(el('h3', 'pl-cat', sec.title));
+
+  sec.groups.forEach(function (g) {
+    if (g.name) panel.appendChild(el('h3', 'cat-sub', g.name));
+    var list = el('div', 'prod-list');
+    g.items.forEach(function (p) {
+      var price = p.price || 'Consultar';
+      var card = el('article', 'prod'); card.id = 'prod-' + (++prodCount);
+      var box = el('div', 'prod-img'); fillProductImage(box, p);
+      var body = el('div', 'prod-body');
+      body.appendChild(el('h3', '', p.name));
+      body.appendChild(el('p', '', p.desc));
+      body.appendChild(el('div', 'prod-price', price));
+      var ask = el('a', 'btn btn-black', 'Consultar por WhatsApp');
+      ask.href = 'https://wa.me/5493513933213?text=' + encodeURIComponent('Hola Lumière! Quiero consultar por: ' + p.name + ' (' + price + ')');
+      ask.target = '_blank'; ask.rel = 'noopener';
+      body.appendChild(ask);
+      card.appendChild(box); card.appendChild(body); list.appendChild(card);
+
+      var row = el('button', 'pl-item'); row.type = 'button';
+      var mini = el('div', 'prod-img'); fillProductImage(mini, p);
+      row.appendChild(mini); row.appendChild(el('span', 'pl-name', p.name)); row.appendChild(el('span', 'pl-price', price));
+      row.addEventListener('click', function () {
+        setPanel(document.getElementById('panelPrecios'), false);
+        location.hash = 'catalogo/' + sec.id;
+        setTimeout(function () {
+          card.scrollIntoView({ block: 'start' });
+          card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+        }, 60);
       });
-      root.appendChild(list);
+      priceRoot.appendChild(row);
     });
+    panel.appendChild(list);
   });
-}
-renderCatalog();
+  grid.appendChild(panel);
+});
 
-/* ── CATÁLOGO: PANEL LATERAL CON PRODUCTOS Y PRECIOS ──
-   Se arma solo a partir de la misma lista CATALOG. */
-function renderPriceList() {
-  var root = document.getElementById('priceList');
-  if (!root) return;
-  CATALOG.forEach(function (sec) {
-    var h = document.createElement('h3');
-    h.className = 'pl-cat';
-    h.textContent = sec.title;
-    root.appendChild(h);
-    sec.groups.forEach(function (g) {
-      if (g.name) {
-        var sub = document.createElement('p');
-        sub.className = 'pl-sub';
-        sub.textContent = g.name;
-        root.appendChild(sub);
-      }
-      g.items.forEach(function (p) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'pl-item';
-        var box = document.createElement('div');
-        box.className = 'prod-img';
-        fillProductImage(box, p);
-        var n = document.createElement('span');
-        n.className = 'pl-name';
-        n.textContent = p.name;
-        var pr = document.createElement('span');
-        pr.className = 'pl-price' + (p.price ? '' : ' consult');
-        pr.textContent = p.price || 'Consultar';
-        b.appendChild(box); b.appendChild(n); b.appendChild(pr);
-        b.addEventListener('click', function () { showProduct(p._id); });
-        root.appendChild(b);
-      });
-    });
+function showCategory(id) {
+  CATALOG.forEach(function (sec) { document.getElementById('cat-' + sec.id).hidden = sec.id !== id; });
+  menu.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.cat === id ? 'true' : 'false'); });
+}
+
+/* ── PESTAÑAS: cada sección es una página (#catalogo/bandas abre directo esa categoría) ── */
+var VIEWS = ['inicio', 'quienes-somos', 'catalogo', 'preguntas', 'contacto'];
+var currentView = null;
+function route() {
+  var parts = location.hash.slice(1).split('/');
+  var view = VIEWS.indexOf(parts[0]) > -1 ? parts[0] : 'inicio';
+  var cat = CATALOG.some(function (s) { return s.id === parts[1]; }) ? parts[1] : null;
+  var changed = view !== currentView;
+  currentView = view;
+  VIEWS.forEach(function (v) { document.getElementById(v).classList.toggle('active', v === view); });
+  document.querySelectorAll('.nav a').forEach(function (a) {
+    if (a.dataset.go === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
-  var foot = document.createElement('p');
-  foot.className = 'pl-foot';
-  foot.textContent = 'Tocá un producto para ver su foto y detalle más abajo.';
-  root.appendChild(foot);
+  [['panelResenas', 'inicio'], ['panelPrecios', 'catalogo']].forEach(function (x) {
+    var p = document.getElementById(x[0]);
+    p.hidden = view !== x[1];
+    if (p.hidden) setPanel(p, false);
+  });
+  if (view === 'catalogo') showCategory(cat || 'carteleria');
+  if (changed) window.scrollTo({ top: 0, behavior: 'instant' });
+  if (view === 'catalogo' && cat) document.getElementById('cat-' + cat).querySelector('.cat-title').scrollIntoView({ block: 'start' });
 }
+window.addEventListener('hashchange', route);
+route();
 
-function showProduct(id) {
-  var el = document.getElementById(id);
-  if (!el) return;
-  if (!wide.matches) setPanel(document.getElementById('panelPrecios'), false); // en celular cierra el panel para ver el producto
-  var y = el.getBoundingClientRect().top + window.pageYOffset - (document.querySelector('.topbar').offsetHeight + 16);
-  window.scrollTo({ top: y, behavior: 'smooth' });
-  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
-}
-renderPriceList();
-
-/* ── ARRANQUE ── */
-spy();
+document.querySelectorAll('[data-open]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    e.preventDefault();
+    location.hash = 'preguntas';
+    setTimeout(function () {
+      var d = document.getElementById(a.dataset.open);
+      d.open = true;
+      d.scrollIntoView({ block: 'start' });
+    }, 60);
+  });
+});
 </script>
 </body>
 </html>
