@@ -163,17 +163,6 @@ footer strong{color:var(--white)}
 .pl-item .prod-img{width:40px;height:40px;aspect-ratio:1;border-radius:8px;font-size:1.15rem}
 .pl-name{font-size:14px;line-height:1.3}
 .pl-price{font-weight:700;white-space:nowrap}
-.review{border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:9px}
-.review .stars{color:#c75000;letter-spacing:2px}
-.review small,.form-note,.empty{font-size:14px;color:var(--muted)}
-.review-form{border-top:1px solid var(--line);padding:12px 16px;background:var(--orange-soft)}
-.review-form label{font-size:14.5px;display:block;margin-bottom:6px}
-.review-form textarea{width:100%;min-height:62px;resize:none;border-radius:10px;border:1px solid var(--line);font:16px 'Figtree',sans-serif;padding:9px 11px}
-.star-pick{display:flex;gap:2px;margin:6px 0}
-.star-pick button{background:none;border:none;cursor:pointer;font-size:25px;color:#bfb0a5}
-.star-pick button.on{color:var(--orange)}
-.review-form .send{width:100%;border:none;border-radius:999px;padding:11px;font-weight:700;background:var(--black);color:var(--white);cursor:pointer}
-
 .view{scroll-margin-top:var(--top)}
 .js .view{display:none}
 .js .view.active{display:block}
@@ -459,20 +448,6 @@ footer strong{color:var(--white)}
 
 <a class="btn btn-orange wa-float" href="https://wa.me/5493513933213?text=Hola%20Lumi%C3%A8re!%20Quiero%20hacer%20una%20consulta." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al 3513933213">💬 WhatsApp</a>
 
-<aside class="side" id="panelResenas" aria-label="Reseñas de clientes">
-  <button class="side-handle" type="button" aria-expanded="false" aria-controls="panelResenas">Reseñas</button>
-  <div class="side-head"><h2>Reseñas de clientes</h2><button class="side-close" type="button">Ocultar</button></div>
-  <div class="side-body" id="reviewList"></div>
-  <form class="review-form" id="reviewForm" novalidate>
-    <label for="reviewText">Dejá tu reseña (es anónima)</label>
-    <textarea id="reviewText" maxlength="240" placeholder="Contanos cómo fue tu experiencia"></textarea>
-    <input type="text" id="reviewHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
-    <div class="star-pick" id="starPick" role="radiogroup" aria-label="Puntaje"></div>
-    <button class="send" type="submit">Publicar reseña anónima</button>
-    <p class="form-note" id="formNote" aria-live="polite"></p>
-  </form>
-</aside>
-
 <aside class="side" id="panelPrecios" aria-label="Lista de precios" hidden>
   <button class="side-handle" type="button" aria-expanded="false" aria-controls="panelPrecios">Precios</button>
   <div class="side-head"><h2>Productos y precios</h2><button class="side-close" type="button">Ocultar</button></div>
@@ -503,160 +478,6 @@ document.querySelectorAll('.side').forEach(function (p) {
 document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape') document.querySelectorAll('.side.open').forEach(function (p) { setPanel(p, false); });
 });
-
-/* ═══ CONFIGURACIÓN DE RESEÑAS (completá estos 4 datos, ver instrucciones) ═══
-   Mientras estén vacíos, las reseñas nuevas solo se ven en el dispositivo de quien las escribe. */
-var REVIEWS_CONFIG = {
-  formUrl:      'https://docs.google.com/forms/d/e/1FAIpQLScPY88GtE2HuehKkCbSjB08QniAoY8GvHkHaJII9SGkRONXUg/formResponse',
-  entryText:    'entry.347719522',    // pregunta "Reseña"
-  entryRating:  'entry.1191581055',   // pregunta "Puntaje"
-  sheetCsvUrl:  'https://docs.google.com/spreadsheets/d/e/2PACX-1vR0QOEsyCd1ep0Hd57qhUWFzOhsL4f3HYBRIWvVeD1-gJuTaXnjcMx215rxeoInpffiwUBSeDAbC0S7/pub?gid=1195063982&single=true&output=csv'
-};
-
-var STORE_KEY = 'lumiere_resenas';
-var userReviews = [];   // reseñas que escribió esta persona en este dispositivo (se ven al instante)
-var realReviews = [];   // reseñas de clientes que vienen de la hoja de Google (se publican sin aprobación)
-var formReady = REVIEWS_CONFIG.formUrl.indexOf('/formResponse') > -1 && !!REVIEWS_CONFIG.entryText && !!REVIEWS_CONFIG.entryRating;
-try { userReviews = JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch (e) { userReviews = []; }
-
-function parseCSV(t) {
-  var rows = [], row = [], f = '', q = false, i, c;
-  for (i = 0; i < t.length; i++) {
-    c = t[i];
-    if (q) {
-      if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; }
-      else f += c;
-    } else if (c === '"') q = true;
-    else if (c === ',') { row.push(f); f = ''; }
-    else if (c === '\n' || c === '\r') {
-      if (c === '\r' && t[i + 1] === '\n') i++;
-      row.push(f); rows.push(row); row = []; f = '';
-    } else f += c;
-  }
-  if (f !== '' || row.length) { row.push(f); rows.push(row); }
-  return rows;
-}
-
-var reviewsRequested = false;
-function loadApprovedReviews() {
-  if (reviewsRequested || !REVIEWS_CONFIG.sheetCsvUrl) return;
-  reviewsRequested = true;
-  fetch(REVIEWS_CONFIG.sheetCsvUrl)
-    .then(function (r) { return r.text(); })
-    .then(function (txt) {
-      var rows = parseCSV(txt);
-      if (rows.length < 2) return;
-      var h = rows[0].map(function (x) { return x.trim().toLowerCase(); });
-      function col(prefix, fallback) {
-        for (var i = 0; i < h.length; i++) if (h[i].indexOf(prefix) === 0) return i;
-        return fallback;
-      }
-      var cT = col('rese', 1), cS = col('puntaje', 2);
-      var out = [];
-      rows.slice(1).forEach(function (r) {
-        var t = (r[cT] || '').trim();
-        if (!t) return;
-        var s = parseInt(r[cS], 10);
-        out.push({ s: (s >= 1 && s <= 5) ? s : 5, t: t.slice(0, 240) });
-      });
-      realReviews = out.reverse().slice(0, 30);
-      renderReviews();
-    })
-    .catch(function () { reviewsRequested = false; /* si falla, se reintenta al abrir el panel */ });
-}
-
-function starsText(n) { return '★'.repeat(n) + '☆'.repeat(5 - n); }
-
-function renderReviews() {
-  var list = document.getElementById('reviewList');
-  list.innerHTML = '';
-  // orden: las tuyas (si todavía no llegaron a la hoja) y las de la hoja
-  var sheetTexts = realReviews.map(function (r) { return r.t; });
-  var mine = userReviews.filter(function (r) { return sheetTexts.indexOf(r.t) === -1; });
-  var all = mine.concat(realReviews);
-  if (!all.length) {
-    var empty = document.createElement('p');
-    empty.className = 'empty';
-    empty.textContent = 'Todavía no hay reseñas para mostrar. Si ya compraste, ¡dejá la primera!';
-    list.appendChild(empty);
-  }
-  all.forEach(function (r) {
-    var d = document.createElement('div');
-    d.className = 'review';
-    var st = document.createElement('div'); st.className = 'stars'; st.textContent = starsText(r.s);
-    st.setAttribute('aria-label', r.s + ' de 5 estrellas');
-    var p = document.createElement('p'); p.textContent = r.t;
-    var who = document.createElement('small'); who.textContent = 'Cliente anónimo';
-    d.appendChild(st); d.appendChild(p); d.appendChild(who);
-    list.appendChild(d);
-  });
-}
-
-var rating = 5;
-var starPick = document.getElementById('starPick');
-function renderStarPick() {
-  starPick.innerHTML = '';
-  for (var i = 1; i <= 5; i++) {
-    (function (n) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = '★';
-      b.className = n <= rating ? 'on' : '';
-      b.setAttribute('role', 'radio');
-      b.setAttribute('aria-checked', n === rating ? 'true' : 'false');
-      b.setAttribute('aria-label', n + (n === 1 ? ' estrella' : ' estrellas'));
-      b.addEventListener('click', function () { rating = n; renderStarPick(); });
-      starPick.appendChild(b);
-    })(i);
-  }
-}
-
-var lastSent = 0;
-document.getElementById('reviewForm').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var ta = document.getElementById('reviewText');
-  var note = document.getElementById('formNote');
-  var text = ta.value.trim();
-  if (document.getElementById('reviewHp').value) return;            // anti-spam
-  if (text.length < 10) { note.textContent = 'Escribí al menos 10 caracteres.'; return; }
-  if (Date.now() - lastSent < 30000) { note.textContent = 'Esperá unos segundos antes de enviar otra.'; return; }
-
-  if (formReady) {
-    var body = new URLSearchParams();
-    body.append(REVIEWS_CONFIG.entryText, text);
-    body.append(REVIEWS_CONFIG.entryRating, String(rating));
-    note.textContent = 'Enviando…';
-    fetch(REVIEWS_CONFIG.formUrl, { method: 'POST', mode: 'no-cors', body: body })
-      .then(function () {
-        lastSent = Date.now();
-        userReviews.unshift({ s: rating, t: text.slice(0, 240) });
-        try { localStorage.setItem(STORE_KEY, JSON.stringify(userReviews.slice(0, 20))); } catch (err) {}
-        ta.value = '';
-        note.textContent = '¡Gracias por tu reseña!';
-        renderReviews();
-        document.getElementById('reviewList').scrollTop = 0;
-      })
-      .catch(function () { note.textContent = 'No se pudo enviar. Revisá tu conexión e intentá de nuevo.'; });
-    return;
-  }
-
-  /* Sin formulario configurado: queda solo en este dispositivo */
-  lastSent = Date.now();
-  userReviews.unshift({ s: rating, t: text });
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(userReviews.slice(0, 20))); } catch (err) {}
-  ta.value = '';
-  note.textContent = '¡Gracias por tu reseña!';
-  renderReviews();
-  document.getElementById('reviewList').scrollTop = 0;
-});
-
-renderReviews();
-renderStarPick();
-// las reseñas de la hoja se piden apenas termina de cargar la página (sin demorarla)
-if (document.readyState === 'complete') loadApprovedReviews();
-else window.addEventListener('load', loadApprovedReviews);
-document.querySelector('#panelResenas .side-handle').addEventListener('click', loadApprovedReviews);
-
 
 /* ── CARRUSEL DE CLIENTES ── */
 (function () {
@@ -914,11 +735,9 @@ function route() {
   document.querySelectorAll('.nav a').forEach(function (a) {
     if (a.dataset.go === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
-  [['panelResenas', 'inicio'], ['panelPrecios', 'catalogo']].forEach(function (x) {
-    var p = document.getElementById(x[0]);
-    p.hidden = view !== x[1];
-    if (p.hidden) setPanel(p, false);
-  });
+  var precios = document.getElementById('panelPrecios');
+  precios.hidden = view !== 'catalogo';
+  if (precios.hidden) setPanel(precios, false);
   if (view === 'catalogo') showCategory(cat || 'carteleria');
   if (changed) window.scrollTo({ top: 0, behavior: 'instant' });
   if (view === 'catalogo' && cat) document.getElementById('cat-' + cat).querySelector('.cat-title').scrollIntoView({ block: 'start' });
